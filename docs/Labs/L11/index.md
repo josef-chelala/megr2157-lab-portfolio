@@ -73,4 +73,36 @@ This means that for force, as base doubles the force doubles with it and are dir
 
 
 ## Snap Fit CAD Design
-As stated before
+As stated before I used a straight cantilever beam to save time figuring out how to use other ones. I decided to make a case for my Arduino Uno. To do so I downloaded a replica Arduino Uno CAD, created an assembly, and built the case around it with supplemental help from measuring a real arduino.
+
+NOTE: The process for making this took far longer to make then I anticipated. It got to a point that a ton of dimensions and parts were dependent on other parts in the assembly so showing exactly how this was made is no longer viable. I will try to show the general idea of what I did. The following is not the order in which I made case, it ended up being all over the place
+### Creation of the Base
+#### Base of the Base
+To start, I built a base surrounding the bottom of the Arduino, with holes around the parts of the bottom of the Arduino that sticks out. This was the only part the model that was not accurate, so I had to measure the bottom of a real one in order to correctly build around it. Afterwards I simply built another layer under it to not have any components hanging out. Lastly I built a thin layer at the top to set an offest boundary surrounding the arduino to make sure it had enough room.
+
+
+
+<img width="1165" height="1135" alt="image" src="https://github.com/user-attachments/assets/7059bcf7-eedd-4624-a5e7-6cd5e63e6c46" />
+
+
+<img width="1293" height="605" alt="image" src="https://github.com/user-attachments/assets/26f28f41-ca38-4ab7-a83f-f4e15f2b58fd" />
+
+
+<img width="1553" height="975" alt="image" src="https://github.com/user-attachments/assets/75e8558b-b48d-43a4-a105-cb16f2583379" />
+
+#### Building the Poles
+Next, to keep the Arduino in place, I added circles to the base where the arduino had its holes and build some poles (which I later adjusted to match top part of the case).
+
+<img width="1769" height="1209" alt="image" src="https://github.com/user-attachments/assets/d8ab8bd3-93bb-41c8-8409-3dae94d336f3" />
+
+
+<img width="1419" height="803" alt="image" src="https://github.com/user-attachments/assets/c7e97bd3-e410-427c-b289-339fae1d34ad" />
+
+
+#### Adding a Wall
+Next I added the wall, which the height I based on the top of the case and the beams I made later.
+
+<img width="1131" height="597" alt="image" src="https://github.com/user-attachments/assets/e9b4de3c-43d7-4088-98ba-88b2293921c0" />
+
+
+### Creating the Beam
