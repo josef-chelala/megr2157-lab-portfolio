@@ -92,49 +92,49 @@ Next, I created a new assembly, and it became immediately clear how I was going 
 
 <img width="1371" height="1113" alt="image" src="https://github.com/user-attachments/assets/69f7dfa2-aa8f-4b1f-aaea-c1b7711568d9" />
 
-## Making the Slide On Attactment
+### Making the Slide On Attactment
 After finding out that motor could slip into the slot already, I realized that I can use this to my advantage. This gave me the idea that I could screw the servo into an attachment that wrapped around the side of the bar. After some trial and error in SolidWorks, I came up with the following.
-### Parametric Design
+#### Parametric Design
 Due to the wackiness of this setup, it can be really hard to make tests that would allow me to figure out clearances to use for this attachment. Therefore, I decided that I would create a clearance variable and set it to .1mm for now, print the entire thing, and adjust the clearance when I test the part. Spoiler alert, this wasn't needed because it actually worked first try.
 
 
 <img width="1395" height="489" alt="image" src="https://github.com/user-attachments/assets/1cbc0e2a-3695-4b6b-8c90-ce8a784aca50" />
 
 
-### A Small Step
+#### A Small Step
 To start, I used the offset tool in solid works to trace around the bottom area where the attachment will be placed. I set a dimension that controlled this offset and set it to the clearance variable. Now looking back at the rack picture I showed earlier, notice that there is shelf where I want to put servo in the slot It actually is slightly above the bottom of the slot. I decided to use that to my advantage. Carefully I measured the distance between the bottom of the slot and the top of the board, which I found to be about .5 mm. Instead of actually using that measure to cut bottom of the offset to make room, I deliberately used .15mm so that it would fit tightly and use the board as a base once I installed the attachment. 
 
 
 <img width="1615" height="1137" alt="image" src="https://github.com/user-attachments/assets/46143350-9db5-4254-9c0b-6f6a3ea3d7ab" />
 
-#### Extrusion
+##### Extrusion
 From here, I extruded the sketch so that it was 1.5 mm past the opposite side of the servo to make sure the servo can lay on top of it.
 
 <img width="1517" height="803" alt="image" src="https://github.com/user-attachments/assets/9249f41b-9687-4e13-9f8e-5637e729ac61" />
 
-### A Place for the First Servo Screw
+#### A Place for the First Servo Screw
 I will be using the screw holes on the servo to screw it into the attachment. To do the first one, I retraced over the step I just made, but this time I extended the top of it out above the screw hole. Since the servo will be laying on the top of the little step anyways, I decided that risking a .1m gap between the top of this extension and the bottom of that section of the servo was not worth messing up, nor worth wasting print materials and time. So I just eyeballed the height to be above the screw hole enough to make sure the screw has enough material surrounding it.
 
 <img width="867" height="921" alt="image" src="https://github.com/user-attachments/assets/6466786f-71c4-4148-9543-9d6bb78b5c7e" />
 
-#### Extrusion
+##### Extrusion
 Then I extruded it out to be the clearance distance way from the servo.
 
 <img width="1771" height="1131" alt="image" src="https://github.com/user-attachments/assets/4a99c984-075f-40c6-93e9-f6f302776347" />
 
-### Block for the Other Servo Screw
+#### Block for the Other Servo Screw
 Next, for the other screw hole, I did nearly the same thing again as the last two steps but in reverse order. The height was originally random again, but I later changed it for a future step. 
 
 <img width="877" height="1221" alt="image" src="https://github.com/user-attachments/assets/e1e8fcc1-cea5-4d73-b90e-266f1267edb3" />
 
-#### Extrusion
+##### Extrusion
 I extruded it in the same way as the last step. Noticed that I extruded it off the beams surface, the reason is that I feel as though that the .1mm clearance that I am applying is more than enough. The reason is that the ends of the servo where the screws are can bend easily when I install the screws, so I feel as though there is little reason to do it for this specific section of the attachment.
 
 
 <img width="1169" height="1211" alt="image" src="https://github.com/user-attachments/assets/47bdf3ca-ea4e-49fa-9c90-9cac593a0cef" />
 
 
-#### Extending Further to Encase
+##### Extending Further to Encase
 After that, I simply traced over the section above the screw hole with the clearance added. This is to also enclose the servo above as well, acting to help guide the servo in and to further keep it from moving around. I then extruded it to be align with the surface of the bottom step.
 
 
@@ -144,13 +144,13 @@ After that, I simply traced over the section above the screw hole with the clear
 <img width="1235" height="1259" alt="image" src="https://github.com/user-attachments/assets/3edf1841-c736-4521-ab7e-f4a6327e6cc0" />
 
 
-### Starting the Wrap Around
+#### Starting the Wrap Around
 To start the part of the attachment that will wrap around the bar, I first created a sketch on the side of the top screw encasement. For the top and bottom screw encasements, I created an outline of them. For the bottom one, I cut out .3mm between the beam surface and the sketch. The reason is how the separate piece of the entire attachment will lock everything in place. I left the gap there because the second piece will be in place of it as will be show later.
 
 
 <img width="865" height="1149" alt="image" src="https://github.com/user-attachments/assets/b932bae1-b8bd-4873-8420-0cf9d1927de0" />
 
-#### Extrusion
+##### Extrusion
 I did something different this time when extruding. For one, instead of making the extrusion flush with the side of the motor, I decided to extend it a little further than usual. This was to make sure that that there is a little room to adjust the servo if somehow the screw holes on the servo could not align with the screw holes on the attachment. Additionally, I extruded in the opposite direction to not leave a gap between the little step and the beginning of the wrap around.  
 
 
@@ -159,13 +159,13 @@ I did something different this time when extruding. For one, instead of making t
 
 <img width="461" height="1375" alt="image" src="https://github.com/user-attachments/assets/20290c59-7a23-43bd-8d44-0716fe22efea" />
 
-### Extending It Out
+#### Extending It Out
 Next, I simply just extended the wrap around out, aligning a rectangle around the outline of the previous step. Note though that I made it flush with the bar surface again without the .3mm gap since it is no longer necessary. This extension also acts a surface on the side of the servo to further act as a guide and give some further support to the screws if it somehow rotates excessively. 
 
 
 <img width="539" height="1055" alt="image" src="https://github.com/user-attachments/assets/a7c4aa67-4077-4748-a6af-6a18f69215d7" />
 
-#### Extrusion
+##### Extrusion
 When extruding, I make it stick out from the side of the beam by the preset clearance. Notice in the second image all the tiny little gaps and extensions I made in the last two steps. 
 
 
@@ -175,5 +175,43 @@ When extruding, I make it stick out from the side of the beam by the preset clea
 <img width="881" height="1288" alt="image" src="https://github.com/user-attachments/assets/0ec0f2ae-b570-47a7-ac9f-11ed1711e28e" />
 
 
-### Wrapping Around the Side
-From there I 
+#### Wrapping Around the Side
+Using the side of the previous extrusion as a base, I created a new sketch. First I traced over the side of both the sketch plane surface and the side of the beam. Next, I made a secondary rectangle and cut the line separating the two rectangles. The little bite in the bottom left corner is for the second part of the attachment that will help lock everything in place. The sticking out part is obviously to help wrap around the beam, however, there is a specific reason that I chose 4mm. When the servo turns its arm, I need to make sure that it will not ram into the sides of the wrap around. At the same time, I need to make sure the wrap around is thick enough that it will not break. Luckily, the arm attachment juts out a bit further, so it allows me to make the wrap around thick without any issues. So after measuring the distance from the beam to the back surface of the arm, I found that 4mm was more than enough for a good clearance and thickness. 
+
+
+<img width="817" height="1125" alt="image" src="https://github.com/user-attachments/assets/66ffdb1b-fbe6-4188-89cc-54d1a0d45d38" />
+
+##### Extrusion
+Still a little worried that the wrap around could break off with the applied torque from the motor (that I realized later was rather weak). I decided that I would extruded it out 1mm further than the 4mm thickess from the sketch.
+
+
+<img width="1145" height="991" alt="image" src="https://github.com/user-attachments/assets/c01e1abf-4412-489c-8c07-269b4feba7f9" />
+
+
+#### Finishing the Wrap Around
+For the last part of the wrap around, I created a sketch on the inside of the 4mm section I just created and simply traced it. At this point I got a little nervous that maybe I should not have made the other side flush with the surface of the beam, so I decided I would add a clearance of .15mm compensate for it. 
+
+<img width="445" height="1129" alt="image" src="https://github.com/user-attachments/assets/1a8a3c85-a0a8-47da-9e2a-41d504a907be" />
+
+
+##### Extrusion
+Lastly, I simply extruded it 8mm because I felt it was more than enough reach and to still give a 2mm gap between the slot hole and the end of the wrap around.
+
+<img width="681" height="957" alt="image" src="https://github.com/user-attachments/assets/b0b8d602-4d61-4513-b7f6-d2b710604d6d" />
+
+#### Adding the Servo Screw Holes
+I added the screw holes for the servo screws. My plan is to use the actual servo screws that came with the Arduino kit to ensure they fit nicely. Instead of making the holes the same size as the ones on the servo, I decided to make them about half diameter size. Since the tips of the screws are sharp, I will force them in to make sure that they can get a good grip on the attactment. Then I simply cut the holes all the way through
+
+<img width="661" height="1283" alt="image" src="https://github.com/user-attachments/assets/d4990f6e-ba83-40d4-a1fd-fd5e10f92ebb" />
+
+#### Adding the Screw Hole For the Locking Arm
+Next, I added the screw hole to which the locking arm will attach to. In this case, I used the hole wizard to cut out a M1 sized screw hole. I was not certain whether I was going to use a M1 or M2 at this point, so I set it to M1 and I would just tap the hole if necessary. The depth of the hole I changed later once I create the Locking Arm
+
+<img width="1297" height="1279" alt="image" src="https://github.com/user-attachments/assets/bd17453b-90ab-4623-89d9-134e08772ee2" />
+
+
+#### Extending 
+
+
+### Creating the Locking Arm
+
