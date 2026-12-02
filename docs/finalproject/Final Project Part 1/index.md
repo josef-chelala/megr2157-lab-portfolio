@@ -20,8 +20,9 @@ Kerf is the width of material removed by the laser beam during a cut. Because ma
 
 
 ### Avoidance as an Alternative
-As will be seen, I quickly realized that my project would likely need to take a significant amount of testing to get everything perfect if I try to solely use snap fits or other techniques with these types of manufacturing. So how can I reduce the amount of time and resources that would require testing, and how to ignore dimensional inaccuracies and problems like kerf? The best way is to simply try to avoid designs that would require such rigorous testing and use connections for parts that simply allow these issues to be ignored. The big savior for my project, was the use of screws. In one way, since both the filament and wood I used were relatively "soft", I can make 
+As will be seen, I quickly realized that my project would likely need to take a significant amount of testing to get everything perfect if I try to solely use snap fits or other dimensionally accurate dependent techniques with these types of manufacturing. So how can I reduce the amount of time and resources that would require testing, and how to ignore dimensional inaccuracies and problems like kerf? The best way is to simply try to avoid designs that would require such rigorous testing and use connections for parts that simply allow these issues to be ignored. Coming back to this at the end of my project, the big savior for my project was the use of screws. In one way, since both the filament and wood I used were relatively "soft", I did not have to perfectly align nor perfectly size some components or the holes for the screws to screw in. I can just make the hole position nominal and make its diameter a fraction of the screws diameter, then force the screw in tight. Additionally, the servo really does not cause an immense force on what it is attached to while turning, so, I could simply overshoot the tolerances slightly in parts that need little restriction in movement, while simply leaving
 
+FINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIH
 
 ## Problem Definition
 
@@ -32,16 +33,25 @@ I dedicate a room in my house to my personal workshop and computer room. It is f
 Another problem I deal with is that I am absolutely dreadful at parking. Every so often when I am not thinking, I drive home and park my car in the garage but either I get way too close to the large rack we have or I leave such a small space in front of the car that it can be hard to get past it. For whatever reason I just can't improve the habit, so over the years my Dad complains to me about every so often. In addition to this 3D lab portion of Sophomore Design, I am also taking Mechatronics I. When this project was getting introduced to us, we started learning in Mech I about the various components in our kit and how we can code to use some of them. In particular, we learned about actuators and I figured out how to code for a servo for a homework. Additionally, we learned about sensors and I found the ultrasonic sound sensor to be really interesting since it uses sound to tell how far away something is. While thinking of problems I could solve for this project, I drove home and my parking drove my Dad nuts. That is when I realized that maybe I could combined what I learned in both classes to solve this problem.
 
 
-### Problem 3 - 
-
-
+### Problem 3 - Risk of Losing my Stylus
+Another problem I came up with is one I tried to solve earlier in this class. Since I was a kid and started school, I always would misplace my pencils and pens easily. Each year I would go through a ton of pencils, many times having to borrow others in order to take notes or do homework. Usually I had to buy a new pack at the beginning of each school year. After using pencils and paper for two decades, I have finally bought a 2 in 1 laptop that helps me consolidate all my work and just simplifies everything for me in general. The problem is that I know that eventually I am going to lose this stylus that costs $50 bucks a pop. Online, there aren't any stylus pulley that worked with the strange shape of my pen. So the last time I tried to tackle this problem, I ended up using an attachment to the pen that attached to some chains. The problem with the chains was that they were way too big and aesthetically I looked incredibly strange. I have two other ideas that I could tackle this. One way is one I originally tried to do the first time, were I would try to 3D print a special type of spring that could collapse and extend. Another idea was to do something similar as the first problem, which is to try and make a retractable pulley system. 
 
 ## Problem Selection
 ### Choice
+In the end, I decided that I want to get adventurous by trying to tackle and alleviate my parking situation. 
 
 ### Why?
+Why did I choose a much more complicated and harder to complete project than my other ideas? I wanted to do something to challenge myself and apply the knowledge I learned throughout the semester that I learned! Ok, well, it is more because I had the solution for the problem stuck in my head, and I did not think of how complicated this really could get. I was dead set on doing this from the get go, and I am an incredibly stubborn person at times so I just stopped thinking of other problems I could solve. Now here is future me, honestly, I do not know why I did this to myself, maybe I am some sort of masochist. This took way longer than I anticipated and took work spread over weeks to complete. 
+
 
 ### How?
+My original idea was to use an Arduino, servo, and ultrasonic sensor to sense the distance of my car and raise a flag (via rotation) as I got closer. When the flag is raised at the highest point, it stops to let me know that my car is where it needs to be. However, this isn't a one time thing, it will rotate in the opposite direction as I leave from the garage so that it is ready to be used when I get back again. 
+
+#### Mechanical Components
+To do so, first, I am going to 3D print a component that will attach the servo to a slot on the rack in my garage. Next, since the sensor can be a bit wacky and so it will need to be able to be easily adjusted, I will 3D print a stand for it that it can fit into to allow easy adjustability. Lastly, I need to design the flag that can attach to a servo arm so that the servo can rotate it.
+
+#### Coding
+For the electronics, I need to write a code that will allow all of this to actually work. To do so, I will use the example code given with Arduino IDE, code our Mech I teacher taught/showed us, and code found online if it is necessary. Based on the code that I make, I will wire it all together.
 
 
 ## Concept Development
@@ -54,7 +64,7 @@ Since the bar was not consistent, I decided that I would try to focus specifical
 #### Creating Bar and Slot
 When creating the model, I made some assumptions. For one, I assumed that the curved top and bottom of the slot were at an equal distance from the center of the slot. Furthermore, although its clear the sides of the slot connecting the holes together were bent outward, I kept them straight for simiplicity.
 ##### Outline of the Bar
-To start I simply created a long rectangle with the roughly 40mm width I measure.
+To start I simply created a long rectangle with the roughly 40mm width that I measured.
 
 
 <img width="503" height="973" alt="image" src="https://github.com/user-attachments/assets/7c4df562-742d-4e3b-b478-c90d237d4db1" />
@@ -74,6 +84,7 @@ Instead of recreating an entire servo, I decided it was best to find one online.
 Sergey Torshin](https://grabcad.com/library/tower-pro-sg90-micro-servo-2) that had dimensions similar to the some quick measurements I made of my actual motor.
 #### Adding the Motor to the Bar
 Next, I created a new assembly, and it became immediately clear how I was going to align the servo for my project. Once added, I tried making the large circular part of the servo be concentric with the center hole of the slot. To my amazement they perfectly aligned. I quickly went to my garage and, well, it is not nearly tight of a fit, but this is still good news. It gives me a starting point to work around. 
+
 
 <img width="1371" height="1113" alt="image" src="https://github.com/user-attachments/assets/69f7dfa2-aa8f-4b1f-aaea-c1b7711568d9" />
 
