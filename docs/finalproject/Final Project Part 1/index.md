@@ -205,13 +205,78 @@ I added the screw holes for the servo screws. My plan is to use the actual servo
 <img width="661" height="1283" alt="image" src="https://github.com/user-attachments/assets/d4990f6e-ba83-40d4-a1fd-fd5e10f92ebb" />
 
 #### Adding the Screw Hole For the Locking Arm
-Next, I added the screw hole to which the locking arm will attach to. In this case, I used the hole wizard to cut out a M1 sized screw hole. I was not certain whether I was going to use a M1 or M2 at this point, so I set it to M1 and I would just tap the hole if necessary. The depth of the hole I changed later once I create the Locking Arm
+Next, I added the screw hole to which the locking arm will attach to. In this case, I used the hole wizard to cut out a M1 sized screw hole. I was not certain whether I was going to use a M1 or M2 at this point, so I set it to M1 and I would just tap the hole if necessary. The depth of the hole I changed later once I create the Locking Arm to fit a pre-chosen length for a screw. The reason I didn't cut all the way through was out of fear there would be too thin of a layer between the hole and the top of the little step. So I chose the longest possible screw that would fit. The second picture is when the locking arm is connected to it.
 
 <img width="1297" height="1279" alt="image" src="https://github.com/user-attachments/assets/bd17453b-90ab-4623-89d9-134e08772ee2" />
 
 
-#### Extending 
+<img width="1417" height="1047" alt="image" src="https://github.com/user-attachments/assets/19a4d404-aee0-45e4-9aec-aefe1f5b3a2f" />
 
+#### Extending the Arm
+To create the next place for the second screw, I decided to add a thin cylinder to the side of the slide on. The original reason was because this screw section will be further away from the servo's output shaft. There was also a slim possibility that I was going to use an M3 screw as well which its threads are 3.4mm. For those reasons, I wanted to make sure there was enough material surrounding the screw hole for added protection. With the added protection, it gave at most around 5mm (depending on the screw) surrounding the hole. This honestly was overkill as I later settles on M2, but I personally really liked the look of it so I kept it. Now, the following pictures of the sketches are not accurate to what I originally made. After finishing this model and the locking arm, there was an error in SolidWorks and I had to recover these parts of the model in a very obtuse way. For that reason, the next two steps are shown in the right order, but it was reversed in the model. So, I created a 13mm circle and aligned it with the bottom of the slide on and the inner corner of the slide on. If I leave it like this, there would be a small little gap of empty space. So covered it up with a rectangle and cut the connected section of the circle.
+
+
+<img width="1331" height="1075" alt="image" src="https://github.com/user-attachments/assets/e2be65ba-5341-4c2c-af2e-ee9b26c993c3" />
+
+
+<img width="1213" height="851" alt="image" src="https://github.com/user-attachments/assets/8542f605-b79c-4e6a-999f-9dcb8c0b60a0" />
+
+
+##### Extrusion
+To extrude it, I push it up to the back of the part to have a flush surface.
+
+
+<img width="1567" height="1261" alt="image" src="https://github.com/user-attachments/assets/0a930163-d617-4c50-9141-35f596d79cea" />
+
+##### Cutting the slot for the arm
+Then, I cut out the corner of the slide on fit that was in the way. This is where part of the arm will slide into. To make sure that there was enough space between the edges of the slot between the two parts, I increased the radius by .1mm. Then I cut extrude cut the sketch
+
+
+<img width="1359" height="1355" alt="image" src="https://github.com/user-attachments/assets/8e05d98a-e263-40c0-9ed5-489533a3591e" />
+
+
+<img width="1781" height="1311" alt="image" src="https://github.com/user-attachments/assets/209de1dd-f160-4b9a-8a20-5e21f2bb248b" />
+
+#### Adding the Last Hole
+To finish the slide on, I added the second M1 hole to center of the created cylinder.
+
+
+<img width="1785" height="1137" alt="image" src="https://github.com/user-attachments/assets/2c37e400-418d-4041-abca-1857a26c6fd1" />
+
+
+#### Finished Slide On
+<img width="897" height="1079" alt="image" src="https://github.com/user-attachments/assets/b82366b9-013c-4281-b5ce-73ac156bfea8" />
 
 ### Creating the Locking Arm
+Creating the locking arm was far more simpler. I essentially created a new model in an assembly with the slide on in it and traced around it
+#### Jutted Out Surface
+First I created a sketch on the front wrapped around surface of the slide on. Then I simply created an 0mm offset of the surface with the two holes (of the original sketch of it). 
 
+
+<img width="1407" height="987" alt="image" src="https://github.com/user-attachments/assets/30dda8e9-39a9-412f-8087-74ed87669e55" />
+
+##### Extrusion
+Then I made the sketch extrude to the surface of the slide on's two holes.
+
+<img width="1307" height="941" alt="image" src="https://github.com/user-attachments/assets/8c5d6fbb-f2b2-413b-8643-19b5f21c744c" />
+
+#### The Long Piece of the Arm
+For the next part I simply traced over the front face of the slide on. Except, I made an offset with a (newly made) clearance of the top surface that will be in contact of with the slide on. This was to make sure it would fit correctly.
+
+
+<img width="1729" height="1181" alt="image" src="https://github.com/user-attachments/assets/8bc97712-74c3-429c-80e5-0fd51a91c82c" />
+
+##### Extrusion
+I extruded it the same way as the last time, except now to the surface of the cylinder. 
+
+<img width="1649" height="1021" alt="image" src="https://github.com/user-attachments/assets/07a51e36-9801-47cf-bc3b-7f27b36c28d0" />
+
+#### Adding the Screw Hole
+I could of done this in the last step, but I lasted added the M1 screw hole in the same place as the slide on's relative hole. 
+
+<img width="1429" height="1243" alt="image" src="https://github.com/user-attachments/assets/cffb66b2-c573-4190-9aee-abb485d39278" />
+
+#### Finished Lock Arm
+<img width="1503" height="777" alt="image" src="https://github.com/user-attachments/assets/49b8bcd9-1480-4f78-bdca-bae6c0240e4e" />
+
+### 
