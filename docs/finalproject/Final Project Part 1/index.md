@@ -379,6 +379,38 @@ To make the rest of the head easier and more accurate, I decided to again [downl
 
 
 #### Creating the Main Body of the Head
-This is the most important part of the sensor build. My goal is to essentially create a type of snap around the head so that I can push it in place with a tight fit. The problem is that I do not like the fits in the Machinery's Handbook for this specific purpose, either they would be too tight for my liking, but at the same time I don't want it to run freely. Additionally, I would need to take into account additional tolerances from the 3d printer, the unknown PLA I was about to use, and the fact that the transmitter and the receiver are made of a different type of material (metal, maybe aluminum). So I decided to run test prints and figure out the clearance and firgure out what I liked the most. This process is discussed in the next section.
+This is the most important part of the sensor build. My goal is to essentially create a type of fit around the head so that I can push it in place with out much movement and but little force. The problem is that I do not like the fits in the Machinery's Handbook for this specific purpose, either they would be too tight for my liking, but at the same time I don't want it to run freely. Additionally, I would need to take into account additional tolerances from the 3d printer, the unknown PLA I was about to use, and the fact that the transmitter and the receiver are made of a different type of material (metal, maybe aluminum). So I decided to run test prints and figure out the clearance that felt best for me. This process is discussed in the next section. However, in the end I landed on a .1mm nominal clearance. To make the body, I first started by using the straight slot tool, this basically creates shapes that look like links. Essential you click on two points (in this case the center of the transmitter and receiver) and then move the cursor perpendicular to the line between the two points to chose a width. Once that was done, I then used the offset entity tool to create concentric circles around the transmitter and receivers. Next, I dimensioned the circle to be .05mm larger in radius (giving it the .1mm clearance my tests landed on). Afterwards, I set the straight shot to have its half circles to be 5mm larger then the previous traced circles, that way there is no way for any snapping at the edges may occur over time. Lastly, I added a little tab on the side of the link. I am going to use this as a way to attach the main body to its link. 
+
+
+<img width="1626" height="1244" alt="circlecirlcedotdot" src="https://github.com/user-attachments/assets/6b697c83-2d93-4d2c-9d45-58fe62d1c064" />
+
+
 <img width="1341" height="1488" alt="image" src="https://github.com/user-attachments/assets/4bc9ae47-2c58-47a3-9478-55daec6298fb" />
 
+##### Extrusion
+When running the test, I set the thickness for the tests to be 5mm. I really liked the way it came out and since the testing was based around this thickness as well, I decided to stick with it and extrude the main body the same way.
+
+
+<img width="1415" height="1151" alt="image" src="https://github.com/user-attachments/assets/0e3e3519-a8ce-413b-b4ea-b1bb6f90936c" />
+
+#### Adding a Little More Support to the Body
+Next, I decided to have a part of the tab stick further into the link to give it a bit more structure and a thicker connection. To do so, I simply created a sketch that aligned with the side of the tab, except I had it increase the tab length by 4.5mm. Additionally, I purposeful left a .3mm gap from the top of the link. I was fine with the link itself giving a little possible support for slight sag. However, I wanted the fit itself to be the main source of support to ensure that the aim was based off that mostly alone. 
+
+
+<img width="1549" height="1231" alt="image" src="https://github.com/user-attachments/assets/0b7f2a38-b607-42dc-9839-00063cb86dc6" />
+
+##### Extrusion
+I simply extruded it to sides of the tab. 
+
+
+<img width="1437" height="899" alt="image" src="https://github.com/user-attachments/assets/47a29df6-7e95-48d6-b916-0f678aa08dc2" />
+
+
+#### Aesthetics
+For the last part of the sensor stand, I simply used fillets to smooth all the corners of the main body to make the head look a little bit like a robot.
+
+
+<img width="1601" height="1263" alt="image" src="https://github.com/user-attachments/assets/9a9dcd15-ba44-43f7-b38a-188bf1fa0ee4" />
+
+
+### 
