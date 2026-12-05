@@ -279,4 +279,106 @@ I could of done this in the last step, but I lasted added the M1 screw hole in t
 #### Finished Lock Arm
 <img width="1503" height="777" alt="image" src="https://github.com/user-attachments/assets/49b8bcd9-1480-4f78-bdca-bae6c0240e4e" />
 
-### 
+### Creating the Base for the Adjustable Sensor Stand
+With the hardest model done, next up is the sensor stand. Since it might be required to adjust the servo to face the car correctly, I decided to use a classic method in the 3D print scene of using a second order pin joint with the screw and nut as a pin to create an adjustable stand. What is nice about using a screw and nut as a pin is that tolerances and clearances for this base and the link for the head for the sensor are not required to be perfect. Its better too overshoot the screws threads since the tightening of the nut is what keeps everything in place.
+#### Creating the Base of the Base
+To start, I simply created sketch of a rectangle centered on the axis. Originally, this base was much wider, this is because the sensor at the top will have wires pulling on it, essentially creating a lever. So these (relatively) large dimensions were used to stop the sensor from tipping over. However, this would take a lot to more time and materials to print. So I changed it later to 25mm and created a fix that will be seen in a second. The 55mm was for
+
+
+<img width="1055" height="1267" alt="image" src="https://github.com/user-attachments/assets/b09d4847-4c66-4faa-bf2d-83aea5a871ac" />
+##### Extruding
+Since there will not be a significant amount of force applied to the sensor stand nor is the sensor heavy, so I decided to make the thickness just 7.5mm.
+
+
+<img width="1117" height="1173" alt="image" src="https://github.com/user-attachments/assets/4b8e2f9d-ad5e-4fd7-b390-bae7a18db88a" />
+
+#### Starting the Pair of Links
+To start with the creation of the joints, I made a rectangle with one side flush and center with the side of the base of the base. I decided on a height of 15mm because I am going to make all joints 5mm. Then I made the width 17.5mm, this is because I am going to cut in a M5 sized hole so I wanted at least 6mm surrounding the screw. The links will be in tension and the sensor is supposed to be moveable, so if it drops on the floor, it has a higher chance of breaking surrounding the hole. 
+
+
+<img width="1539" height="1035" alt="image" src="https://github.com/user-attachments/assets/771a9fa0-1708-4c2c-9156-efcf01e960f9" />
+##### Extrusion
+Using a ruler to estimate the height of the base, I decided on extruding it 35mm. The reason is that it was nice balance of height, on one hand I would like it to be reasonable tall enough to be used in situations where the front of a car maybe too high (or even low depending on the installed location). On the other hand, you don't want it to be so tall that it can be easy to tip over if it was bumped on its head or pulled by the wires.
+
+
+<img width="1551" height="1179" alt="image" src="https://github.com/user-attachments/assets/49eee66f-a7da-4234-aa5b-2c309bb9c221" />
+#### Cutting the Block into Shape
+To finally create the two links, I simply created a rectangle aligned along and across the width of the previous extrusion, made it 5mm tall, and cut the rectangle to the surface of the base of the base.
+
+
+<img width="1447" height="953" alt="image" src="https://github.com/user-attachments/assets/0908dec2-d301-481f-b72a-3fa28978aeb5" />
+
+<img width="1141" height="1169" alt="image" src="https://github.com/user-attachments/assets/5cae7a34-378f-4266-8286-98183f3aef26" />
+
+##### Cutting the Screw hole
+Then I used the hole wizard tool to cut a M5 sized hole into it using a construction line to ensure that there is a 6mm radius from the top of the links. The reason I chose M5 is because
+
+
+<img width="1565" height="995" alt="image" src="https://github.com/user-attachments/assets/f67a4390-5119-456e-83d2-ef71c10e7666" />
+
+DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIDONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 N M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 
+
+
+##### Curving the Top
+By making all the links a half circle on the top will allow the senor rotate further along the screw axis. This is because the corners at the top "stick out further" when all links are parallel and could hit other parts of the stand or even the wires. Curving it removes that blockage but still keeps the thickness surrounding the screw at least 6mm. To do so, I simply filleted the corners until they made a complete circle at the top.
+
+
+<img width="1429" height="1209" alt="image" src="https://github.com/user-attachments/assets/d5ce3a29-6db6-4239-8f1a-e4f8c0163892" />
+
+#### Fixing the Lever Issue
+Since the base of the base has its side only 7.5mm away from the closest sides of each link, then it can be relatively easy to tip over with a bit of force. As stated before, I had a wider base before to compensate, but that would take extra time and resources to print so I got rid of it. My solution to that is to just have only a slim "stick" extending from the back of the stand. Again, the forces it will face are not extreme, so just by having a little material from the back sticking out will make all the difference to counteract any horizontal torque it may face. To create it, I simply made a rectangle centered on the back of the stand with the same thickness. Then I just made the sides of it align with the outer sides of the link for aesthetics (and its thickness is more then enough). 
+
+
+<img width="1393" height="1025" alt="image" src="https://github.com/user-attachments/assets/257ab7d6-f59c-4cee-823c-4fea5f3b6e90" />
+
+##### Extrusion
+Then I simply extruded it 25mm to make the total width 55mm like I originally planned with the first base.
+
+
+<img width="1481" height="1181" alt="image" src="https://github.com/user-attachments/assets/104703b2-097e-4327-97f4-a82bd8be3499" />
+
+#### Reducing Link Stress Concentrations
+To finish the base of the stand off, I need to reduce stress concentrations at the 90 degree corners at the bottom of the links. To do so, I need to use the stress concentration formula for a radius that is used a the corner. .6 times the thickness of the beam perpendicular to the force is used normally larger radii giving diminishing returns as seen in the graph below. 3mm is .6 of the 5mm thickness of the links, so I simply filleted the corners with a 3mm radius. I also did on the back as well just for the heck of it.
+
+
+<img width="386" height="325" alt="image" src="https://github.com/user-attachments/assets/c1f4353a-df35-423e-a0f3-dec25e5463c2" />
+
+
+<img width="1425" height="847" alt="image" src="https://github.com/user-attachments/assets/e5885170-b293-4f87-a52f-a6d2e7a3362f" />
+
+
+#### Finished Base
+<img width="1527" height="1231" alt="image" src="https://github.com/user-attachments/assets/2cef411f-8731-4349-81eb-6ccbf61adad0" />
+
+
+### Creating the Sensor Head
+With the base finished, I now need to create the head for the sensor. To do so, I decided making it in an assembly with the base as a reference.
+
+#### Making the Final Link
+To create the link, I created a new model in the assembly and made a sketch in on the interior sides of the base's links. I simply created a circle at the center of the M5 and made the diameter equal the diameter of the top of the other links. Then from the half circle point I created a rectangle that extended outward 26mm.
+
+
+<img width="981" height="1085" alt="image" src="https://github.com/user-attachments/assets/6915ca99-bca5-40d6-a254-313a752c9dcd" />
+
+##### Extrusion
+Then, like the other links, I made it 5mm thick. The reason I am making everything nominal and tightly packed in the model is because the use of the nut and screw will take care of any tolerance issues. If they come out too tight, then I just loosen the nut and it works. If it is too loosen, then I just tighten it and it works. 
+
+
+<img width="921" height="1305" alt="image" src="https://github.com/user-attachments/assets/885eb4d0-a0e0-4792-ab51-b915da61ec1f" />
+
+#### Cutting the Last M5 Hole
+Next, I simply cut another M5 hole and I used the others as the reference for placement.
+
+<img width="1553" height="1183" alt="image" src="https://github.com/user-attachments/assets/db32fb12-aad9-4b20-8de9-c077d9172052" />
+
+#### Adding the Sensor For Reference
+To make the rest of the head easier and more accurate, I decided to again [download a 3D model for the component](https://grabcad.com/library/hc-sr04-15) and add it to the assembly. Once added, I made sure that the center of both the ultrasonic sensor and the link were aligned with one another. Lying before that there would me no tolerances, I decided to have a .2mm clearance between the top of the link and the bottom of the sensor. While I want the top of the link to support the sensor, I want to make sure that there is wiggle room to ensure that the way I am attaching the ultrasonic sensor to the stand will work as intended. Lastly, I made the transmitter and receiver stick out a little bit over the front of the link. This was solely just to make the modeling easier later. It should be noted that the reason the pins are on the top is because the link would keep the sensor from being centered. 
+
+
+<img width="843" height="1151" alt="image" src="https://github.com/user-attachments/assets/030399bc-6119-4190-91dd-6056f08e734e" />
+
+
+#### Creating the Main Body of the Head
+This is the most important part of the sensor build. My goal is to essentially create a type of snap around the head so that I can push it in place with a tight fit. The problem is that I do not like the fits in the Machinery's Handbook for this specific purpose, either they would be too tight for my liking, but at the same time I don't want it to run freely. Additionally, I would need to take into account additional tolerances from the 3d printer, the unknown PLA I was about to use, and the fact that the transmitter and the receiver are made of a different type of material (metal, maybe aluminum). So I decided to run test prints and figure out the clearance and firgure out what I liked the most. This process is discussed in the next section.
+<img width="1341" height="1488" alt="image" src="https://github.com/user-attachments/assets/4bc9ae47-2c58-47a3-9478-55daec6298fb" />
+
