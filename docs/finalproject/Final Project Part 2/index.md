@@ -1,22 +1,59 @@
 # Final Project Part 2
 
-## Peer Feedback
+## Peer Feedback Reflections
+### Jack Welch
+
+
+#### Complements
+Jack was kind enough to give some complements. He felt that my explanation was clear and to the point. Although he wondered why I chose the ultrasonic sensor. The reason is honestly because it was the only part of the Arduino kit that I felt could get the job done. Furthermore, he complemented me for using the shelves in my garage to my advantage
+#### Concern
+The main concern he had about my project was any possible shrinkage of parts that might affect how it matches with other parts. Luckily I designed my project to avoid these possible issues or I was lucky to avoid them on my first try. For the only section that required me to be careful with dimensional accuracy, I ran tests to select the best fit.
+#### Enhancement Recommendations
+Honestly, the feedback did not provide sufficient guidance to make meaningful improvements. The first recommendation made was that I should try to consolidate the components together which would be helpful for other projects. The problem is that it goes against one of the major points of my project, where I specifically wanted to separate the servo and the sensor to be more flexible and allow people to set it up in different ways. Possibly I didn't make this clearer because the next recommendation after that kind of comes back around to what I was exactly trying to do, by implying I try to make sure the sensor will be in the best location possible for the car to be correctly sensed by ultrasonic sensor. The entire reason the sensor has its own unattached, adjustable and moveable stand was to help mitigate that issue. Other than that, there were no other recommendations for enhancements that I was given.
+
+
+### Saniyah Wilson
+
+#### Complements
+Saniyah was also nice enough to give me complements. She felt I couldn't have been clearer about my explanation of the problem. Additionally, she also felt that my tolerances looked swell. Lastly, Saniyah felt my most innovative/unique aspect of my design was that I used coding and a sensor to detect the car.
+
+#### Concerns
+The one concern she felt about my design was that since I was using FDM materials, that the electronics could possibly melt them. This is an interesting concern, but I did not notice any major heating near the printed parts after coming back to this onnce I finished running all the tests for this project. Including the final runs to test if the entire design worked.
+
+#### Enhancment Recommendation
+To start with some context, when this peer feedback presentation occurred, I was still trying to figure out whether it was my code or the power supply for the motor that kept the circuit from working properly. I was 90% certain that it was the power supply that was the culprit, but I still presented that it was possible the code wasn't working as well. Also, because I did not find a replacement power supply in time for the presentation, I was unable to test if the servo was actually working while connected to its attachment and the beam. So for the iteration focus section Saniyah recommended that I get the code working and the attachment tested. While that was understandable advice, it was not really what I needed.
+
+
+However, in other sections, she really inspired me with a great way to enhance this project. Saniyah suggested that I tried replacing the flag with a light indicator and later to include an indication of a working angle. Once I sat down and really read through her paper, I realized that I could use an LED in combination with the flag to make finding the perfect spot to park much easier.
 
 
 ## Refinement
 
 ### New Power Supply
+After finding out the original circuit and code was not working, I was confused as to how. Out of frustration, I used AI to add debug code for me that displayed what the sensor was reading. After looking at the serial monitor with the debug code, I realized that the sensor was working fine, but the servo was not following along with the readings. That's when I realized it could have been the power supply that was at fault. After the presentation for part 1 passed, I gave in and decided to use AI again to help me debug the issue. After some tests, I confirmed that it was the power supply. Afterwards, I decided to go to Micro Center to try and see if I could replace it with a new one. 
 #### What I Am Looking For
 ##### Increased Voltage
-After the last power supply was acting faulty, I decided to take a visit to Micro Center to see if they had something that I could use. One thing I was looking for in particular was a power supply that could supply 6 volts instead of the 5V that the Arduino and the other power supply gave. As I learned in mechatronics, rotational speed and voltage are directly proportional to one another. To reiterate from part 1, the speed of the servo motor is arguably the most important part of this project. The distance of the car and the angle of the flag are directly connected to one another, however, there is an inherent latency caused by the way the sensor and the Arduino works. Furthermore, if the flag doesn't keep up with the code it is given because it can't move fast enough, that further adds more latency. By increasing the voltage, it helps to decrease this latency. If there is one thing I learned from video games, even a small 10ms delay can make a massive difference when trying to control something. 
+One thing I wanted to try to look for was a power supply that could supply 6 volts instead of the 5V that the Arduino and the other power supply gave. As I learned in mechatronics, rotational speed and voltage are directly proportional to one another. To reiterate from part 1, the speed of the servo motor is arguably the most important part of this project. The distance of the car and the angle of the flag are directly connected to one another, however, there is an inherent latency caused by the way the sensor and the Arduino works. Furthermore, if the flag doesn't keep up with the code it is sent because it can't move fast enough, that further adds more latency. By increasing the voltage, it helps to decrease this latency. If there is one thing I learned from video games, even a small 10ms delay can make a massive difference when trying to control something. A car is no different, I recommend trying to drive a car in a video game with a large amount of delay.
 ##### Decreasing Safety Risks
 Another thing I wanted was a supply that would not harm me after I modify it to fit my specific use case. Since Micro Center had a limited amount of power supplies that would work for me, and the fact that I am also on a limited budget. That forced my hand to jerry-rig one of their supplies to fit my use case. Current is the main culprit that would kill you at these low voltages, so I had to chose the supply with lowest current. Really, I would at most need only 500 mA because the motor would simply stop moving due to a stall torque at higher amps.
+##### Saniyah's Recommendation
+As a reminder, Saniyah recommended that I find a longer cord for my project.
+
+
 #### Found A Winner
-In the end, [I found this 1.3A variable power supply](https://www.microcenter.com/product/710639/CPUAC1U1300_Universal_Power_Adapter?iitt=Rf8_RMhWhyULaeighM_-xFYDOFxlOF_7&MccGuid=4DB231AC-D731-446A-8E25-7CC67683918C). There are couple great reasons why I chose it. For one, it allowed me to switch between 5V and 6V. So if it turns out the 6V kills the servo, I have a plan to fall back on with my spare servo motor. Second, it maxes out at 1.3 amps which won't kill me as long as I don't put it directly at my heart. Third, it has overload protection so incase I somehow greatly mess this up it reduces the risk of fire and components breaking. Especially great if I accidentally short circuit its wires on accident. Fourth, its wires are 5 ft long so I have a lot of wiggle room if I need to recut the wires. Fifth, it has a USB port, so worst case I could just use that. Lastly, after I found it, a worker at the store told me someone used this exact power supply for their project and it worked. 
+In the end, [I found this 1.3A variable power supply](https://www.microcenter.com/product/710639/CPUAC1U1300_Universal_Power_Adapter?iitt=Rf8_RMhWhyULaeighM_-xFYDOFxlOF_7&MccGuid=4DB231AC-D731-446A-8E25-7CC67683918C). There are couple great reasons why I chose it. For one, it allowed me to switch between 5V and 6V. So if it turns out the 6V kills the servo, I have a plan to fall back on with my spare servo motor. Second, it maxes out at 1.3 amps which won't kill me as long as I don't put it directly at my heart. Third, it has overload protection so incase I somehow greatly mess this up it reduces the risk of fire and components breaking. Especially great if I accidentally short circuit its wires on accident. Fourth, its wires are 5 ft long so I have a lot of wiggle room if I need to recut the wires. This also satisfied Saniyah's recommendation for a longer cord. Fifth, it has a USB port, so worst case I could just use that. Lastly, after I found it, a worker at the store told me someone used this exact power supply for their project and it worked. 
 #### Setting It Up
 All I had to do was snip the tip connected to the wires, carefully cut around the wires, and pull them off. Then I carefully psuhed them into the breadboard. Before actually connecting anything, I used my multimeter to figure which wire was ground. If I didn't I could completely destroy the motor. Once I found it, I used black tape to indicate what it was. 
 #### Testing
 Testing will be done by running the circuit shown through out part 2. Also, since I couldn't get a working power supply in time for part 1's  deadline with the presentation due to the faulty one I had originally. I went back and used it to run all the tests for the components and code I made in part 1.
+
+### LED Enhancment
+Thanks to Saniyah, I was able to come up with a way to more easily park the car in a perfect spot. My idea is that the flag will be the initial indicator to let the driver know that they are getting closer to their desired parking spot. Instead of the parking spot just being a single point in space located at the moment the flag reaches its highest point. Now, the flag at its highest point will represent the beginning of the RANGE of perfect spots to park. Once the range is reached, the LED will stay on as long as the user keeps the car within it. Now, if the user goes past the furthest (or closest to the shelves) part of the range, the LED will start to blink. Only when the user backs up into the range will it turn to a solid color.
+#### Why not just used the LED alone?
+Think of submarine radars in movies or metal detectors in real life. You can tell when an object gets closer as the beeping sound or the blinking on a screen accelerates its intervals. Focusing on the metal detector, it is easy to imagine overshooting the piece of metal since a constant noise or just the screen staying lit up comes out of no where once you hit the jackpot. Now think of a GPS tracker where it just constantly stays on the screen from start to finish, it is easier to now estimate exactly when to stop on a dime. The flag is the same as the later. It gives a visualization of where you exactly are constantly, and stops right at the top of our familiar clock. 
+
+#### How will I integrate it?
+My idea is to create another mount for the LED to attach to. For my setup, I can put it literally right above the highest point of the flag to make it as obvious as possible to see. I just need to modify my code a bit.
 
 ### LED Attachment
 Since the servo mount worked out so well, I decided to modify it to work with the LED and its wires. Forces will essentially be nonexistent, so worrying about it being perfect is not necessary.
