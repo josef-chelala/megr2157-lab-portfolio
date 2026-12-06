@@ -3,7 +3,15 @@
 ## Refinement
 
 ### New Power Supply
-Want to use an increased voltage to improve speed further. The ability to adjust the supply if it does break the servo. Possibly a bit dangerous but it works
+#### What I Am Looking For
+##### Increased Voltage
+After the last power supply was acting faulty, I decided to take a visit to Micro Center to see if they had something that I could use. One thing I was looking for in particular was a power supply that could supply 6 volts instead of the 5V that the Arduino and the other power supply gave. As I learned in mechatronics, rotational speed and voltage are directly proportional to one another. To reiterate from part 1, the speed of the servo motor is arguably the most important part of this project. The distance of the car and the angle of the flag are directly connected to one another, however, there is an inherent latency caused by the way the sensor and the Arduino works. Furthermore, if the flag doesn't keep up with the code it is given because it can't move fast enough, that further adds more latency. By increasing the voltage, it helps to decrease this latency. If there is one thing I learned from video games, even a small 10ms delay can make a massive difference when trying to control something. 
+##### Decreasing Safety Risks
+Another thing I wanted was a supply that would not harm me after I modify it to fit my specific use case. Since Micro Center had a limited amount of power supplies that would work for me, and the fact that I am also on a limited budget. That forced my hand to jerry-rig one of their supplies to fit my use case. Current is the main culprit that would kill you at these low voltages, so I had to chose the supply with lowest current. Really, I would at most need only 500 mA because the motor would simply stop moving due to a stall torque at higher amps.
+#### Found A Winner
+In the end, [I found this 1.3A variable power supply](https://www.microcenter.com/product/710639/CPUAC1U1300_Universal_Power_Adapter?iitt=Rf8_RMhWhyULaeighM_-xFYDOFxlOF_7&MccGuid=4DB231AC-D731-446A-8E25-7CC67683918C). There are couple great reasons why I chose it. For one, it allowed me to switch between 5V and 6V. So if it turns out the 6V kills the servo, I have a plan to fall back on with my spare servo motor. Second, it maxes out at 1.3 amps which won't kill me as long as I don't put it directly at my heart. Third, it has overload protection so incase I somehow greatly mess this up it reduces the risk of fire and components breaking. Especially great if I accidentally short circuit its wires on accident. Fourth, its wires are 5 ft long so I have a lot of wiggle room if I need to recut the wires. Fifth, it has a USB port, so worst case I could just use that. Lastly, after I found it, a worker at the store told me someone used this exact power supply for their project and it worked. 
+#### Setting It Up
+All I had to do was snip the tip connected to the wires, carefully cut around the wires, and pull them off. Then I carefully psuhed them into the breadboard. Before actually connecting anything, I used my multimeter to figure which wire was ground. If I didn't I could completely destroy the motor. Once I found it, I used black tape to indicate what it was.
 
 ### LED Attachment
 Since the servo mount worked out so well, I decided to modify it to work with the LED and its wires. Forces will essentially be nonexistent, so worrying about it being perfect is not necessary.
@@ -80,13 +88,26 @@ For this print, I decided to keep the orientation the exact same as the servo's 
 
 <img width="1285" height="807" alt="image" src="https://github.com/user-attachments/assets/a5bec7f4-8ef2-4045-87bb-262b4d38fc68" />
 ##### Infill and Walls
-I also kept gyroid the same. However, this time I dropped the infill percentage to 30% and the number of walls to 2. The reason is that this thing isn't going to be experiencing any forces. It is a complete waste of materials and print time to set them the same as the other components. Now, there is still the same amount of force that will be applied by the screw. However, I found a way to fix that. PrusaSlicer allows you add shapes to imported models that allow specific sections to have different settings. To make sure that the screw holes would not break, I added several cylinders at the hole with a 100% infill modifier. This can be seen below
+I also kept gyroid the same. However, this time I dropped the infill percentage to 30% and the number of walls to 2. The reason is that this thing isn't going to be experiencing any forces. It is a complete waste of materials and print time to set them the same as the other components. Now, there is still the same amount of force that will be applied by the screw. However, I found a way to fix that. PrusaSlicer allows you add shapes to imported models that allow specific sections to have different settings. To make sure that the screw holes would not break, I added several cylinders at the hole with a 100% infill modifier. This can be seen below:
+
+
 ![Inserted Picture](gif/Addedinfill_lossless_alpha.webp)
 
 
+<img width="1279" height="1191" alt="Postinfill" src="https://github.com/user-attachments/assets/7203a3a3-acae-4c63-b6c1-d4147af15a5c" />
 
+
+<img width="899" height="947" alt="addedinfill" src="https://github.com/user-attachments/assets/e721bb04-4ccc-4b7f-a217-adf52afe36f4" />
+
+
+<img width="1403" height="513" alt="Postinfill2" src="https://github.com/user-attachments/assets/34a274f2-6b17-4ed0-8706-8524aa2a8765" />
+##### The Rest of the Settings Were Kept the Same
+Everything else was kept the same. I still wanted the holes that are being printed vertically to come out well so I left the layer .15mm structural setting. Additionally, I kept the supports as organic. Lastly, I still kept the brim setting to make sure it would not warp.
 
 #### Printing
 <iframe width="560" height="315" src="https://www.youtube.com/embed/gs2-YzPL0cA?si=Wnd9Ym5Xt29npVyz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+#### Test
+
 
 
