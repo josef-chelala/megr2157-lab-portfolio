@@ -48,10 +48,10 @@ Why did I choose a much more complicated and harder to complete project than my 
 My original idea was to use an Arduino, servo, and ultrasonic sensor to sense the distance of my car and raise a flag (via rotation) as I got closer. When the flag is raised at the highest point, it stops to let me know that my car is where it needs to be. However, this isn't a one time thing, it will rotate in the opposite direction as I leave from the garage so that it is ready to be used when I get back again. 
 
 #### Mechanical Components
-To do so, first, I am going to 3D print a component that will attach the servo to a slot on the rack in my garage. Next, since the sensor can be a bit wacky and so it will need to be able to be easily adjusted, I will 3D print a stand for it that it can fit into to allow easy adjustability. Lastly, I need to design the flag that can attach to a servo arm so that the servo can rotate it.
+To do so, first, I am going to 3D print a component that will attach the servo to a slot on the rack in my garage. Next, I will 3D print a sensor stand separate from the servo so it can be moved around depending on a persons garage setup. Also,to allow easy adjustability in the vertical direction for better aim, I will have the head of the stand to be adjustable. Lastly, I need to design the flag that can attach to a servo arm so that the servo can rotate it.
 
 #### Coding
-For the electronics, I need to write a code that will allow all of this to actually work. To do so, I will use the example code given with Arduino IDE, code our Mech I teacher taught/showed us, and code found online if it is necessary. Based on the code that I make, I will wire it all together.
+For the electronics, I need to write a code that will allow all of this to actually work. To do so, I will use the example code given with Arduino IDE, code our Mech I teacher taught/showed us, and code found online if it is necessary. Based on the code that I end up with, I will wire it all together.
 
 
 ## Concept Development
