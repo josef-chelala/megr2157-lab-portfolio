@@ -1,4 +1,7 @@
-# Final Project – [Topic]
+# Final Project Part 2
+
+## Peer Feedback
+
 
 ## Refinement
 
@@ -11,7 +14,9 @@ Another thing I wanted was a supply that would not harm me after I modify it to 
 #### Found A Winner
 In the end, [I found this 1.3A variable power supply](https://www.microcenter.com/product/710639/CPUAC1U1300_Universal_Power_Adapter?iitt=Rf8_RMhWhyULaeighM_-xFYDOFxlOF_7&MccGuid=4DB231AC-D731-446A-8E25-7CC67683918C). There are couple great reasons why I chose it. For one, it allowed me to switch between 5V and 6V. So if it turns out the 6V kills the servo, I have a plan to fall back on with my spare servo motor. Second, it maxes out at 1.3 amps which won't kill me as long as I don't put it directly at my heart. Third, it has overload protection so incase I somehow greatly mess this up it reduces the risk of fire and components breaking. Especially great if I accidentally short circuit its wires on accident. Fourth, its wires are 5 ft long so I have a lot of wiggle room if I need to recut the wires. Fifth, it has a USB port, so worst case I could just use that. Lastly, after I found it, a worker at the store told me someone used this exact power supply for their project and it worked. 
 #### Setting It Up
-All I had to do was snip the tip connected to the wires, carefully cut around the wires, and pull them off. Then I carefully psuhed them into the breadboard. Before actually connecting anything, I used my multimeter to figure which wire was ground. If I didn't I could completely destroy the motor. Once I found it, I used black tape to indicate what it was.
+All I had to do was snip the tip connected to the wires, carefully cut around the wires, and pull them off. Then I carefully psuhed them into the breadboard. Before actually connecting anything, I used my multimeter to figure which wire was ground. If I didn't I could completely destroy the motor. Once I found it, I used black tape to indicate what it was. 
+#### Testing
+Testing will be done by running the circuit shown through out part 2. Also, since I couldn't get a working power supply in time for part 1's  deadline with the presentation due to the faulty one I had originally. I went back and used it to run all the tests for the components and code I made in part 1.
 
 ### LED Attachment
 Since the servo mount worked out so well, I decided to modify it to work with the LED and its wires. Forces will essentially be nonexistent, so worrying about it being perfect is not necessary.
@@ -102,7 +107,8 @@ I also kept gyroid the same. However, this time I dropped the infill percentage 
 
 <img width="1403" height="513" alt="Postinfill2" src="https://github.com/user-attachments/assets/34a274f2-6b17-4ed0-8706-8524aa2a8765" />
 ##### The Rest of the Settings Were Kept the Same
-Everything else was kept the same. I still wanted the holes that are being printed vertically to come out well so I left the layer .15mm structural setting. Additionally, I kept the supports as organic. Lastly, I still kept the brim setting to make sure it would not warp.
+Everything else was kept the same. I still the screw holes that are force to be printed vertically to come out well, so I left the .15mm structural layer setting. Additionally, I kept the supports as organic. Lastly, I still kept the brim setting to make sure it would not warp.
+
 
 #### Printing
 <iframe width="560" height="315" src="https://www.youtube.com/embed/gs2-YzPL0cA?si=Wnd9Ym5Xt29npVyz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
