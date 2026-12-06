@@ -311,12 +311,11 @@ To finally create the two links, I simply created a rectangle aligned along and 
 <img width="1141" height="1169" alt="image" src="https://github.com/user-attachments/assets/5cae7a34-378f-4266-8286-98183f3aef26" />
 
 ##### Cutting the Screw hole
-Then I used the hole wizard tool to cut a M5 sized hole into it using a construction line to ensure that there is a 6mm radius from the top of the links. The reason I chose M5 is because
+Then I used the hole wizard tool to cut a M5 sized hole into it using a construction line to ensure that there is a 6mm radius from the top of the links. The reason I chose M5 is simply because I have a set of them with nuts.
 
 
 <img width="1565" height="995" alt="image" src="https://github.com/user-attachments/assets/f67a4390-5119-456e-83d2-ef71c10e7666" />
-
-DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIDONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 N M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 DONT FORGET TO EXPLAIN M5 
+ 
 
 
 ##### Curving the Top
@@ -652,4 +651,50 @@ Lastly, I added text to the side of the of each model that showed the size of th
 
 <img width="1325" height="799" alt="9" src="https://github.com/user-attachments/assets/220a9af3-c196-4922-8370-e6eb53bb689d" />
 ###### Importing and Printing
-After importing each model
+After importing each model, I changed all the settings to the same ones I will be using for the actual sensor stand for better results. These settings will be explain later. Then I printed the tests.
+
+
+
+<img width="2702" height="933" alt="10" src="https://github.com/user-attachments/assets/35973e21-5d94-4b7c-82e0-c860f19eaf87" />
+
+
+<img width="8160" height="1973" alt="20261205_224932" src="https://github.com/user-attachments/assets/66cecb09-4e81-4910-b406-7d606c3f07c0" />
+
+##### Test Results
+The test was simple, all I need to do is push each test print into the sensor and take it off. I chose based on which clearance took an acceptable amount of force to push it in or take off while not allowing it to fall off. In the end, I felt that a .1mm clearance gave the best fit since it was the tightest option that I felt wasn't too hard to push on and off. With this selected, I went back to the stand model and set the clearance to .1mm
+
+#### Printing the Stand
+##### Orentation
+###### Head
+After importing the models the same way as earlier, I needed to orientate them a bit. For the head of the stand, I simply laid it on its flatest side. The most important reason is, like the screw holes for the locking arm, this allowed the holes for the sensor to fit in to be as dimensionally accurate as possible. Additionally, that is how my tests were printed so they must match for the tests to even be worth while. Furthermore, the accuracy of the link and its hole was utterly unnecessary as I explained when making the model. What was nice is that the link itself didn't need any support and only the hole.
+
+
+<img width="1185" height="743" alt="image" src="https://github.com/user-attachments/assets/2ee81a23-bfcc-4cf8-94a7-34887068b86b" />
+
+###### Stand Base
+The stand was also easy to orientate. There were only two reasonable choices to make that didn't have excessive supports, either have the bottom of the base of the base or the links lay flat on the surface of the bed. I decided to have the base of the base to lay on the bed because it took 10 minutes less to print. It really didn't matter much because the only major force it will be facing is compressive force from the screw and nut. Orientating the layers to be perpendicular to the force would require a large amount of supports. This would be a massive waste in materials and print time. 
+
+
+<img width="1259" height="1001" alt="image" src="https://github.com/user-attachments/assets/11558938-830c-4db1-99f6-e7375faef57f" />
+
+##### Almost the Same Settings
+All but one major setting was kept the same as what was used for the servo components. All the settings have the same reasons that I chose them for, so refer to the slide on and locking arms settings for those explanations.
+
+##### Infill Density
+The one difference is that I set the infill percentage to 50%, the bottom of the mechanical component infill range of 50% to 80% I talked about earlier. The reason is that I do not expect it to really face any major forces, so it doesn't need nearly as much infill to stay protected. Even the compressive force from the nut and screw will be distributed across all three links. It is really just if it drops on the floor.
+
+##### Sliced and Print Time
+Finally, I sliced the model and found it would take 2 hours and 4 minutes to complete the print.
+
+#### Testing
+
+
+
+
+
+
+### Cutting the Flag
+For the final 
+
+#### Creating the Outline to Cut
+
