@@ -615,8 +615,26 @@ In the end, the print time will be 1 about hour and three minutes which isn't th
 
 <img width="2736" height="1573" alt="image" src="https://github.com/user-attachments/assets/b0f2076c-0397-4b2e-be71-7a25842bd02d" />
 
+
+#### Printing
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/TMJBUQY2_SM?si=fIfoxXrOb9ir-hzX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 #### Partially Testing
-Came out great, clearance work well
+##### Does It Latch On Correctly?
+It came out near perfectly. All the screw holes line up, the slide on and locking arm fit in perfectly, and the the attachment itself doesn't move much. There is one problem, the servo does wobble a bit. Now this isn't the problem with the component, kinda, the main problem is that I didn't have the right screw driver and I was starting to strip the screws I used that came with the servo. These screws specifically fit into the servos slots, so I could not mess that up. Now, and this will become apparent in the assembly section in part two, it can be rather difficult to screw in the bottom screw that attaches the servo to the attachment. That is a bit of a design flaw, but it would technically work if I had the right screw driver for the job. Is this something that could maybe be fixed for part 2? Well, keep in mind that after all the endless testing I have done for this project, not once was the wobble an issue, not even a little bit. So to be quiet honest, I just completely ignored this issue and focused on other things instead.
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/7li2PIoiRNU?si=VVTI2aAgJRo9U-Qa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+##### Can the Servo Turn Without Issue?
+As will be discussed, the power supply I originally wanted to use didn't work, and the code was not the issue at all. Because of that, I wasn't able to test this component by the time I presented my project to the my group members. So in order to show the test for it here, I had to use the power supply I found for part two of this project. The
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/xk7peCNfv2g?si=6am6-fp6kGKEiv-e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+
+
 
 ### Sensor Stand
 #### Testing to Find the Clearnce 
@@ -663,7 +681,7 @@ After importing each model, I changed all the settings to the same ones I will b
 ##### Test Results
 The test was simple, all I need to do is push each test print into the sensor and take it off. I chose based on which clearance took an acceptable amount of force to push it in or take off while not allowing it to fall off. In the end, I felt that a .1mm clearance gave the best fit since it was the tightest option that I felt wasn't too hard to push on and off. With this selected, I went back to the stand model and set the clearance to .1mm
 
-#### Printing the Stand
+#### Setup to Print the Stand
 ##### Orentation
 ###### Head
 After importing the models the same way as earlier, I needed to orientate them a bit. For the head of the stand, I simply laid it on its flatest side. The most important reason is, like the screw holes for the locking arm, this allowed the holes for the sensor to fit in to be as dimensionally accurate as possible. Additionally, that is how my tests were printed so they must match for the tests to even be worth while. Furthermore, the accuracy of the link and its hole was utterly unnecessary as I explained when making the model. What was nice is that the link itself didn't need any support and only the hole.
@@ -686,6 +704,12 @@ The one difference is that I set the infill percentage to 50%, the bottom of the
 ##### Sliced and Print Time
 Finally, I sliced the model and found it would take 2 hours and 4 minutes to complete the print.
 
+<img width="2736" height="1033" alt="image" src="https://github.com/user-attachments/assets/b5fff803-0848-4f8f-9132-3f7ff0ce4c05" />
+
+#### Printing
+<iframe width="560" height="315" src="https://www.youtube.com/embed/Pb6H3uUvtTI?si=iDH2rsi1fsvO9zFu" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
 #### Testing
 
 
@@ -694,7 +718,51 @@ Finally, I sliced the model and found it would take 2 hours and 4 minutes to com
 
 
 ### Cutting the Flag
-For the final 
+The laser cutter used was the 
 
 #### Creating the Outline to Cut
+##### Creating the DXF file
+First, I need to take a "picture" of the front of the flag arm to send it to Inkscape. This is done by exporting the surface as a DXF file. It is done by right clicking the surface, selecting the export DXF option, setting the name of the file, and just clicking green checkmarks and oks. As seen below:
 
+
+<img width="2406" height="1304" alt="makingtheflag" src="https://github.com/user-attachments/assets/fa3ae210-77f3-4fbf-b62b-fdc7eb38af75" />
+
+##### Sending the File to InkScape then Epilog
+To be able to send the file to the laser cutter, we were taught to send it via InkScape. To do so, I dragged and dropped the file into it, positioned the stick at the top of the sheet, hit print, selected the printer, and hit print again to send it to the Epilog Program.
+
+
+<img width="2702" height="1598" alt="addingthefile" src="https://github.com/user-attachments/assets/921cffd6-c42a-4ec7-a394-912db698d4c4" />
+
+#### Cutting Settings
+After sending the file to Epilog, I then adjusted the settings. Well, after a couple of tries. Because I am cutting, I set the process type to vector and bumped up the power to 100%. After that, I set the frequency to 20% like we used in Lab 9. Lastly, I had to cut a couple times to find the right speed. Originally I set it to 20% speed but it didn't cut all the way through for some reason. After some trial and error, 5% was the number that let the laser to push on through to the other side. The rest I kept at the default settings like what was recommended in class.
+
+
+<img width="599" height="773" alt="image" src="https://github.com/user-attachments/assets/6272b2cd-3175-40bb-a9e8-f614df5189fa" />
+#### General Setup
+With everything ready to go, I just had to set the printer up. For my laser cut, I will be using the LA-4 laser cutter found in the Fab Lab. First I made sure the ventilation was on and that I opened all the slots in the ventilation tubing connected to my chosen laser cutter. I also turned on the pump under the laser cutter as well. After pushing the wood to the top left corner of the machine, I then leveled the bed with the focus gauge. Lastly, I used the camera to make sure that ever was aligned. 
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/scZ9aAzxKdE?si=FjOiJb2ZNj_LGJy5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+#### Cutting 
+After everything ready to go, I set the file to the laser cutter and hit the start button
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zYV0X4wtl3Q?si=2smQcDDoMP7aQ715" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+#### Testing
+To start, I first tested the thicker stick. I screwed it into the servo arm, uploaded the code that would swing the arm in full motion back and fourth to test an extreme situation, attached the servo to the arduino, and ran the code.  I wasn't expecting a good result but....
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/6W-l8zJQge0?si=amXyh12BXif4sreH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
+It worked far better than I imagined. I knew the wood was light, but this was running without a hitch. At this point, I decided to just not make any more cuts or adjust the model. This work perfectly fine, and I didn't want to waste the last bit of wood left for the class. 
+
+
+
+
+### Testing the Circuit
+With everything setup, it was finally time to test the circuit. 
+#### Additional Components
+There are also some additional components I used to to put this all together.
+##### M2 Wood Screws
+To put the 
