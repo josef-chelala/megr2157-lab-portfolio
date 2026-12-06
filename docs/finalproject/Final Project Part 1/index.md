@@ -412,7 +412,6 @@ For the last part of the sensor stand, I simply used fillets to smooth all the c
 
 <img width="1601" height="1263" alt="image" src="https://github.com/user-attachments/assets/9a9dcd15-ba44-43f7-b38a-188bf1fa0ee4" />
 
-
 ### Making the Circuit and Coding
 Since technically this portion was not asked for, I will give a brief summary of this section. The code itself explains what each line of code does and how this overall works, so I think a summary is acceptable.
 
@@ -521,6 +520,47 @@ void loop() {
 
 ```
 
+### Creating the Flag Arm
+Now it is time to make the arm which went far better then I expected. To start, the rotational speed for the motor is the most important part for this project for safety and being able to park at a correct position. The time between which the servo rotates to match the distance of the car is not perfect, there is inherent latency between the time the sensor "sees" the car, the Arduino processing the code, and the time it takes the servo to rotates to the positions sent by the Arduino. I am unable to control the first and for the second it is really hard for me to control/reduce the latency as an inexperienced coder. However, I have have a decent understanding of the last one. As I have learned in mechatronics, a motors torque and speed are inversely proportional to one another. Focusing on the arm, torque increases as the arm's weight increases and as well as the dimensions/moment of inertia increase and get further away from the output shaft on the motor. Combining everything, this means that as weight and moment of inertia increase, the speed of rotation decreases as well. My initial plan was to create a model with parametric design that used torque equations, torque vs speed equations, specs of the servo, material properties of the wood, and other aspects for the creation of the servo arm. However, once I actually held the wood in my hand and saw its limited size, I noticed the wood was incredibly light, and it was a little bigger than a foot in length. I decided to try first making a model with varying widths with the longest arm the wood could handle and test those out. Then if it was too long, I could just cut off some of the length. Lastly, since the wood has a """constant""" thickness, I do not need to worry about that.
+
+
+It should be noted that I seemed to have lost the original CAD file I used, but everything else uses the original.
+
+#### Starting the Model
+First, I [found a CAD file online of the servo arm I am planning on using](https://grabcad.com/library/tower-pro-micro-servo-sg90-horn-1). After importing it I made a sketch on the flat side of the surface. To start, I simply created small screw holes in the arm's holes that I will screw into. I made them incredibly small so that I could use some wood screws to force it together since I will not be using nuts to reduce weight. The center hole was enlarged more because the servo is threaded, although I still made it slightly smaller just in case.
+
+
+<img width="2215" height="1099" alt="image" src="https://github.com/user-attachments/assets/e68d5591-6caa-4d1a-a1ab-6085ccce3279" />
+
+#### Creating the Main Body
+Next, from the center of the circles, I created lines to use as a reference while making the body and connected them together to make a rhombus. I set them to 11mm from the center of each outer circle to give extra room for the servo arm, but more so because I was expecting to cut sand down the sharp edges to reduce extra mass and only left them to ensure the laser cutting would be successful. Later, I decided to not change it because I really like the way it came out and looked. Additionally, since that section was right next to the output shaft and was very light, it doesn't add much torque. 
+
+
+<img width="1609" height="1053" alt="image" src="https://github.com/user-attachments/assets/0cac362c-3bbd-4796-bebb-589869f7d8db" />
+
+#### Adding the Stick
+To start, I created a rectangle that has the part of it connected to the body move back and forth inside of the rhombus depending on the thickness of the stick. The length outside the rhombus is set and unchanged to 8.5 inches from the tip of the rhombus, which I decided on after looking at the sheet of wood and decideing this was the max length to make sure it would print without issues. 
+
+
+<img width="1854" height="1244" alt="vary" src="https://github.com/user-attachments/assets/84c1fc1f-4d98-480b-a287-17da6678441d" />
+
+#### Varied Width
+For the last part of the model, I set the width of the stick as a parameter. When I was going to cut to test, I decided to just try .25 inches and .125 inches.
+
+
+<img width="985" height="477" alt="image" src="https://github.com/user-attachments/assets/7ad4d425-8903-4823-a725-0ec568197619" />
 
 
 
+<img width="1931" height="557" alt="image" src="https://github.com/user-attachments/assets/61363d31-5ff9-4142-a5c0-6e0857e3829d" />
+
+#### Extrusion
+Thickness is unimportant since the laser cutter just uses the surface of the part that needs to be cut, but I set it to about 2.7mm which is the thickness we found in Lab 9.
+
+
+#### Final Model
+<img width="1957" height="489" alt="image" src="https://github.com/user-attachments/assets/bd863487-94e4-4f14-bac7-620f8d358a17" />
+
+## Testing Critical Features
+
+### 
