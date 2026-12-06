@@ -1,12 +1,92 @@
 # Final Project – [Topic]
 
-## Objectives
+## Refinement
+
+### New Power Supply
+Want to use an increased voltage to improve speed further. The ability to adjust the supply if it does break the servo. Possibly a bit dangerous but it works
+
+### LED Attachment
+Since the servo mount worked out so well, I decided to modify it to work with the LED and its wires. Forces will essentially be nonexistent, so worrying about it being perfect is not necessary.
+#### Creating the LED Slide On
+##### Slimming It Down
+Starting off, I created a copy of the original slide on. Then I took large chunks of out it since most of it is unnecessary without any forces being applied. 
 
 
-## Problem to Solve
+<img width="1397" height="1223" alt="image" src="https://github.com/user-attachments/assets/4261b9d2-5b4c-422c-bbac-7ec1dca11e6e" />
 
 
-## Part 1
+<img width="1083" height="1199" alt="image" src="https://github.com/user-attachments/assets/e0c9de8d-48f1-4e73-8295-3186486931ee" />
+
+##### Simplifying the Cylinder
+Again since forces are a non issue, I decided to simplify the cylinder that juts out of the slide on. To do so, I simply created a half circle that aligned with the side of the mini wrap around. and cut out any excess material behind it
 
 
-## Part 2
+<img width="1271" height="1167" alt="image" src="https://github.com/user-attachments/assets/1d5a6e63-2e99-4c5d-91d7-38200105b04a" />
+<img width="1117" height="1305" alt="image" src="https://github.com/user-attachments/assets/71d64125-c6c3-411e-ad26-065e442cdcb2" />
+
+##### Filling in the Holes and Curved Indent
+With the previous change, the curved indent is no longer necessary. Additionally, I want to create new screw holes. So I filled all of those in.
+
+
+<img width="1341" height="833" alt="image" src="https://github.com/user-attachments/assets/e0d5f244-ff42-4919-b86b-083af5f1b40d" />
+
+##### Adding New Screw Holes 
+Lastly, I added the new screw holes I will use to mount it to the bar. I simply did it by aligning them with the center of the half circle.
+
+
+<img width="1557" height="867" alt="image" src="https://github.com/user-attachments/assets/9ad3fcfe-1f03-42fb-835b-decd1847ed35" />
+
+##### Final Result 
+<img width="1399" height="943" alt="image" src="https://github.com/user-attachments/assets/ae77e54f-1238-45de-be78-52ac8c8e500c" />
+
+#### Creating the LED Locking Arm
+My approach is the same with the LED slide on, I will modify the original locking arm to work with the LED slide on.
+##### Cutting the Cylinder
+Now, I cut out the cylinder of the arm to match the new slide on. 
+
+
+<img width="999" height="1143" alt="image" src="https://github.com/user-attachments/assets/a35ba7dd-dc55-4974-9c1d-82b5122f2f0f" />
+
+
+<img width="917" height="1097" alt="image" src="https://github.com/user-attachments/assets/9710fe18-7cc1-40b8-a5bc-64281dd5908c" />
+
+##### Adding the LED Slot
+My solution to attach the LED to this is to push the anode and cathode of LED through two slots. To lock it in place and connect it to the circuit, I will then connect them to female wires on the other side. To create the slots, I first created a rectangle that I set to 4.5mm because the females were 2.5mm thick. This was to ensure they have enough room to connect without interference. Next, after measuring the distance between the cathode and anode of a fresh LED, I found they were about 2mm away from one another. With that in mind, I then created two 1.5mm holes, each 1.5mm from the vertical center of the rectangle and aligned horizontally at the center. 
+
+
+<img width="1603" height="937" alt="image" src="https://github.com/user-attachments/assets/45d3ea6f-e450-4f6f-abc4-5aebc74eb78c" />
+
+###### Extrusion
+Then I extruded it to be aligned with the inner surface of the arm. Leaving a little space because I want the make sure that the female wires lay a little bit on the leftover edge and on the slide on surface to make it a bit more stable
+
+
+<img width="1335" height="1321" alt="image" src="https://github.com/user-attachments/assets/63c20377-8dc6-4a01-a0d7-e1a2cff0bcf9" />
+##### Filling in the Holes and Adding In New Ones
+For the last step, I simply filled in the old leftover screw holes. Then I created the new screw holes that aligned with the ones with the LED slide on.
+
+
+<img width="1595" height="837" alt="image" src="https://github.com/user-attachments/assets/62a5be2b-55e2-43b8-a7f0-426b207b059f" />
+
+
+<img width="1917" height="1075" alt="image" src="https://github.com/user-attachments/assets/f514e3f4-80a8-4956-b3e2-bfbbcd9db95f" />
+
+##### Final Result
+<img width="1491" height="861" alt="image" src="https://github.com/user-attachments/assets/b0fa6584-0c57-4786-895d-6a9073182376" />
+
+#### Setting Up the Print
+##### Orentation
+For this print, I decided to keep the orientation the exact same as the servo's attachment since it worked for that one. To reiterate, the flat side of the arm keeps the curves and holes clean and accurate. While laying it on the wrap around will allow the wrap around to have dimension accuracy to ensure it will fit on the bar correctly. 
+
+
+<img width="1285" height="807" alt="image" src="https://github.com/user-attachments/assets/a5bec7f4-8ef2-4045-87bb-262b4d38fc68" />
+##### Infill and Walls
+I also kept gyroid the same. However, this time I dropped the infill percentage to 30% and the number of walls to 2. The reason is that this thing isn't going to be experiencing any forces. It is a complete waste of materials and print time to set them the same as the other components. Now, there is still the same amount of force that will be applied by the screw. However, I found a way to fix that. PrusaSlicer allows you add shapes to imported models that allow specific sections to have different settings. To make sure that the screw holes would not break, I added several cylinders at the hole with a 100% infill modifier. This can be seen below
+![Inserted Picture](gif/Addedinfill_lossless_alpha.webp)
+
+
+
+
+#### Printing
+<iframe width="560" height="315" src="https://www.youtube.com/embed/gs2-YzPL0cA?si=Wnd9Ym5Xt29npVyz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+
