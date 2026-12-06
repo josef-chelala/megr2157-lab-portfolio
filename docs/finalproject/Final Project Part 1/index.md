@@ -764,5 +764,6 @@ It worked far better than I imagined. I knew the wood was light, but this was ru
 With everything setup, it was finally time to test the circuit. 
 #### Additional Components
 There are also some additional components I used to to put this all together.
-##### M2 Wood Screws
-To put the 
+##### Screws
+To put the servo attachment together, I used M2 Wood screws. While maybe not the right correct use of it, it worked perfectly fine on the PLA filament. To make the servo stand adjustable, I used a M5 screw and nut. 
+
