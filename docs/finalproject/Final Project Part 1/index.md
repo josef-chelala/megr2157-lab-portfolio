@@ -561,6 +561,95 @@ Thickness is unimportant since the laser cutter just uses the surface of the par
 #### Final Model
 <img width="1957" height="489" alt="image" src="https://github.com/user-attachments/assets/bd863487-94e4-4f14-bac7-620f8d358a17" />
 
-## Testing Critical Features
 
-### 
+
+
+
+
+
+
+
+
+
+## Testing Critical Features
+For all 3D print jobs I used the PC_10 Prusa Printer in the Fab Lab.
+### Servo Slide On and Locking Arm
+#### Printing
+##### Importing
+To create the combo, I exported the CAD models I created as step files. I will be using PrusaSlicer, and step files are the easiest format to export from SolidWorks and then import into the program with very little loss in dimensional accuracy. When importing, I set it to the max settings.
+
+<img width="767" height="661" alt="image" src="https://github.com/user-attachments/assets/8d734ed0-d779-4b2c-8896-176d46db5bf7" />
+
+##### Orentation
+###### Locking Arm
+The locking arm was very easy to decide on an orientation, I simply kept in on its flattest side with no overhangs. For one, overhangs would cause a rougher surface finish and dimensional inaccuracies. Also circular and rounded edges come out with no stepping and overall better dimensional accuracy. Building off that, the screw holes are the most important part of this component, since the main point is to align them perfectly with the slide on. By having higher dimensional accuracy, it makes that easier while also allowing the screw to have less issues fitting inside. Sure it might be better to lay the layers perpendicular to the torque direction, but that would simply be overkill and hurt everything else in the print.
+
+<img width="1281" height="515" alt="image" src="https://github.com/user-attachments/assets/36fbf0ef-04e3-4f96-a47c-11c5e8a7f26e" />
+
+
+###### Slide On
+This was a much harder choice because no matter what orientation I choose, there will be trade offs. For example, if I lay it on its flattest side, the screw holes will be more accurate. However, the wrap around will have a significant amount of overhang, will need a ton of supports to stay up, and will therefore lead to a lot of dimensional inaccuracies. After weighing the pros and cons, I decided to lay it on the top of the wrap around. Two important parts of the print are the wrap around and the slot for the locking arm. The prior is likely the most important component of this model, because this is the part of component that will be in contact with the wildly varying metal bar. I want this part to be as accurate as possible to accommodate for this issue, and so that there is as much contact surface area with the bar itself as possible to allow a tighter fit. With the slot for the locking arm, I also want this to be more precise because this will help with alignment. While the screw holes allow the two components to connect to one another, if you cannot align them correctly, then what is even the point. What about the cons? The screw holes might very slightly collapse or become smaller then what was wanted, making it a little harder to screw into and accurately. However, I can always tap these hole to increase there size, so this is a fixable problem. Another problem is that there will be a decent amount of overhangs requiring support, luckily, these sections do not need dimensional accuracy as much (or at all) as other parts of the components. 
+
+
+<img width="1625" height="1299" alt="image" src="https://github.com/user-attachments/assets/b983afb6-2240-4795-8549-56b7c889a7e7" />
+
+##### Layer Height
+This will be the same for every 3D printed component, I will be setting the layer height to the highest quality the printer can do, specifically to PrusaSlicer's 0.15mm Structural setting (structural essentially increasing quality through settings like slowing the print). Thinner layer heights and slower printing speeds have a lot of major positives for mechanical components. As a couple of examples, they allow higher dimensional accuracy, better surface finishes, less warping, and increased layer adhesion. These benefits help mechanical parts to fit better with one another, allow better functioning, and increase their strength. 
+
+##### Wall Thickness
+Another adjustment I made was change the number of walls to 6. As I leaned through out the semester, it is better to increase the number of walls to 4-8 for mechanical components. Walls help increase the same properties as layer height does, but it takes it a step further with mechanical stresses. It doesn't just increase strength, it also allows it to handle other types as well including bending, twisting, and impacts. Most importantly, [it is also recommended to increase the number of walls when screws are used](https://www.clt3dprinting.com/blog/infill-vs-walls-what-makes-3d-prints-strong/),because thin walls can buckle or crack when a screw is installed. This is due to the high compression forces that are applied at the screw hole while screwing and even lingering stresses once it is installed. In the end, I decided to take the middle ground with 6 walls.
+
+##### Infill
+Like I have done for every single project in this class, I decided to just use gyroid again. Its properties essentially are the best overall for mechanical components when print time and bending are not a factor, such as allowing the walls to have increased stress resistance in all directions unlike other types of supports. Again as I have said a lot now, I learned throughout the semester that for mechanical components it is best to set the infill percentage from 50-80%. Because the slide on and locking arm will be facing the most force, so I decided to set it to the max of 80% to reduce any chances of it breaking or wearing out over time.
+
+##### Supports
+Since I was forced to allow 90 degree overhangs, that in return means I am forced to use supports. For that reason, I turned on supports and I decided to set the support type to organic. Organic stops supports from creating their base on top of surfaces of the print while still reaching the same places. With how my print is setup, it would have other support types build off the top of some surfaces which hurts its surface finish and dimensional accuracy. So I stuck with organic to avoid those issues. 
+
+##### Brim
+Lastly, I decided to add a brim to the print to ensure the part would adhere to the surface and not cause any warping. 
+
+##### Overall Settings
+<img width="861" height="717" alt="image" src="https://github.com/user-attachments/assets/119fdbaa-0142-4436-9f68-c40029fb0a78" />
+
+##### Sliced and Amount of Time
+In the end, the print time will be 1 about hour and three minutes which isn't the worst considering some of the more extreme settings chosen.
+
+<img width="2736" height="1573" alt="image" src="https://github.com/user-attachments/assets/b0f2076c-0397-4b2e-be71-7a25842bd02d" />
+
+#### Partially Testing
+Came out great, clearance work well
+
+### Sensor Stand
+#### Testing to Find the Clearnce 
+Before printing the model, I had to find out what clearance I need between the transmitter/receiver and the printed model. My plan is to simply create testing parts to find it. I will be using a .05mm, .1mm, .15mm, and lastly .20mm clearances to test.
+##### Creating the Test
+To create the test, I made an assembly with the ultrasonic sensor and created a new part within the assembly. Then within the new part, I created a parameter to adjust the clearance. 
+
+
+<img width="505" height="297" alt="4" src="https://github.com/user-attachments/assets/ff9213da-e26e-417a-ae50-01ea4135c704" />
+
+###### Making the Sketch
+To make the sketch, I created an offset of the diameters of both the transmitter and receiver. Then I used the dimensioning tool to set the increased radius to my parameter. Lastly, I used the straight shot tool to wrap the two holes and finished the sketch.
+
+
+<img width="1151" height="673" alt="3" src="https://github.com/user-attachments/assets/e49e0bcf-723f-4a9d-bb7b-5355366813df" />
+
+
+<img width="1165" height="1115" alt="5" src="https://github.com/user-attachments/assets/0e21993e-565f-42ab-86e2-4d30fe57b6a4" />
+
+
+<img width="1579" height="765" alt="6" src="https://github.com/user-attachments/assets/ab49ca43-dc77-4510-baf7-34be15be2419" />
+
+###### Extrusion
+For no reason in particular, I extruded the sketch out to 5mm. I liked the thickness enough that I actually ended up using it for the final model. 
+
+
+<img width="1801" height="1095" alt="7" src="https://github.com/user-attachments/assets/0b7bc4a6-393f-4780-90b5-fb26fc07c0ea" />
+
+###### Adding Text to Differentiate 
+Lastly, I added text to the side of the of each model that showed the size of the clearance used with a .5mm cut into the print.
+
+
+<img width="1325" height="799" alt="9" src="https://github.com/user-attachments/assets/220a9af3-c196-4922-8370-e6eb53bb689d" />
+###### Importing and Printing
+After importing each model
