@@ -4,7 +4,7 @@
 
 
 ### Spiral Design Process
-The Spiral Design Process is an iterative, risk-driven approach where a project repeatedly moves through planning, risk analysis, engineering, and evaluation rather than trying to create the final solution in one attempt. Barry Boehm's original Spiral Model emphasizes identifying and reducing the most important risks during every cycle. For the first part, planning establishes the objective of the current iteration, requirements, constraints, resources, and what needs to be accomplished next. Next, risk analysis identifies uncertainties or possible failures and explores ways to reduce them before investing too much time. Then, Engineering involves designing, modeling, manufacturing, and testing a prototype. Lastly, Evaluation compares the result with the original requirements and feedback, revealing what should change during the next cycle. This repeated structure allows each prototype to become progressively more complete and less risky. For this project, I could use each spiral to test one uncertain feature before committing to the full prototype. For example, if my design uses a FDM press fit, I could first manufacture a small tolerance test. I would evaluate its fit, modify the dimensions or print settings, and then begin another spiral. This approach would reduce wasted material and let testing evidence guide the final design. 
+[The Spiral Design Process is an iterative, risk-driven approach where a project repeatedly moves through planning, risk analysis, engineering, and evaluation rather than trying to create the final solution in one attempt. Barry Boehm's original Spiral Model emphasizes identifying and reducing the most important risks during every cycle](https://www.cs.kent.edu/~jmaletic/cs63902/Papers/boehm1988.pdf). For the first part, planning establishes the objective of the current iteration, requirements, constraints, resources, and what needs to be accomplished next. Next, risk analysis identifies uncertainties or possible failures and explores ways to reduce them before investing too much time. Then, Engineering involves designing, modeling, manufacturing, and testing a prototype. Lastly, Evaluation compares the result with the original requirements and feedback, revealing what should change during the next cycle. This repeated structure allows each prototype to become progressively more complete and less risky. For this project, I could use each spiral to test one uncertain feature before committing to the full prototype. For example, if my design uses a FDM press fit, I could first manufacture a small tolerance test. I would evaluate its fit, modify the dimensions or print settings, and then begin another spiral. This approach would reduce wasted material and let testing evidence guide the final design. 
 
 
 ### FDM anisotropic
@@ -20,9 +20,7 @@ Kerf is the width of material removed by the laser beam during a cut. Because ma
 
 
 ### Avoidance as an Alternative
-As will be seen, I quickly realized that my project would likely need to take a significant amount of testing to get everything perfect if I try to solely use snap fits or other dimensionally accurate dependent techniques with these types of manufacturing. So how can I reduce the amount of time and resources that would require testing, and how to ignore dimensional inaccuracies and problems like kerf? The best way is to simply try to avoid designs that would require such rigorous testing and use connections for parts that simply allow these issues to be ignored. Coming back to this at the end of my project, the big savior for my project was the use of screws. In one way, since both the filament and wood I used were relatively "soft", I did not have to perfectly align nor perfectly size some components or the holes for the screws to screw in. I can just make the hole position nominal and make its diameter a fraction of the screws diameter, then force the screw in tight. Additionally, the servo really does not cause an immense force on what it is attached to while turning, so, I could simply overshoot the tolerances slightly in parts that need little restriction in movement, while simply leaving
-
-FINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIHFINSIH
+As will be seen, I quickly realized that my project would likely need to take a significant amount of testing and time to get everything perfect if I tried to solely use snap fits or other dimensionally accurate dependent techniques with the FDM and Laser cutting I planed to use. So how can I reduce the amount of time and resources that would require testing, and how to ignore dimensional inaccuracies and problems like kerf? The best way is to simply try to avoid designs that would require such rigorous testing and use connections for parts that simply allow these issues to be ignored. Coming back to this at the end of my project, the big savior for my project was the use of screws. In one way, since both the filament and wood I used were relatively "soft", I did not have to perfectly align nor perfectly size some components or the holes for the screws. I can just make the hole position nominal and make its diameter a fraction of the screws diameter, then force the screw in tight. Additionally, the servo really does not cause an immense force on what it is attached to while turning, so, I could simply overshoot the tolerances slightly in parts that need little restriction in movement, while simply leaving the rest be
 
 ## Problem Definition
 
@@ -421,7 +419,7 @@ The strangest part of this circuit is that I decided it was best for me to make 
 <img width="2213" height="1339" alt="image" src="https://github.com/user-attachments/assets/f019d1ff-b119-401b-8337-698269786ec9" />
 
 #### Coding
-Coding took a lot longer then I would have liked. The code below explains everything on how the circuit works in detail and the sources I used to make it. In summary, the sensor shoots out an audio signal from the transmitter, this signal then bounces off an object back to the receiver. These two points in time are sent to the Arduino that then calculates using the speed of sound the distance the signal went. The Arduino then equates a distance from 13ft to 3.55ft to 170 degrees to 0 degrees (in the real world more like 260 degrees to 90 degrees on a unit circle). This angle is then sent to the servo for it to rotate to. However, this last part is continuous, so as the car moves forward the entire code will keep the servo moving as well until the sensor cannot find the car or the car gets too close.
+Coding took a lot longer then I would have liked. The code below explains everything on how the circuit works in detail and the sources I used to make it. In summary, the sensor shoots out an audio signal from the transmitter, this signal then bounces off an object back to the receiver. These two points in time are sent to the Arduino that then calculates using the speed of sound the distance the signal went. The Arduino then equates the distance found from 13ft to 3.55ft to it respective angle from 170 degrees to 0 degrees (in the real world more like 260 degrees to 90 degrees on a unit circle). This angle is then sent to the servo for it to rotate to. However, this happens continuously,  so as the car moves forward or backward the entire code will keep the servo moving along with it until the sensor cannot find the car or the car gets too close.
 
 ```cpp
 /*
@@ -627,7 +625,7 @@ It came out near perfectly. All the screw holes line up, the slide on and lockin
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/7li2PIoiRNU?si=VVTI2aAgJRo9U-Qa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ##### Can the Servo Turn Without Issue?
-As will be discussed, the power supply I originally wanted to use didn't work, and the code was not the issue at all. Because of that, I wasn't able to test this component by the time I presented my project to the my group members. So in order to show the test for it here, I had to use the power supply I found for part two of this project. The
+As seen in the video, the servo doesn't rotate out of its place without the flag and doesn't hit the side of the wrap around. Later, this is still the case when the flag is later attached.
 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/xk7peCNfv2g?si=6am6-fp6kGKEiv-e" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -646,7 +644,7 @@ To create the test, I made an assembly with the ultrasonic sensor and created a 
 <img width="505" height="297" alt="4" src="https://github.com/user-attachments/assets/ff9213da-e26e-417a-ae50-01ea4135c704" />
 
 ###### Making the Sketch
-To make the sketch, I created an offset of the diameters of both the transmitter and receiver. Then I used the dimensioning tool to set the increased radius to my parameter. Lastly, I used the straight shot tool to wrap the two holes and finished the sketch.
+To make the sketch, I created an offset of the diameters of both the transmitter and receiver. Then I used the dimensioning tool to set the increased radius to my parameter. Lastly, I used the straight shot tool to wrap the two holes and finished the sketch. 
 
 
 <img width="1151" height="673" alt="3" src="https://github.com/user-attachments/assets/e49e0bcf-723f-4a9d-bb7b-5355366813df" />
@@ -711,14 +709,16 @@ Finally, I sliced the model and found it would take 2 hours and 4 minutes to com
 
 
 #### Testing
+As seen, the nut and screw worked perfectly to lock the head in place. Additionally the fit I wanted for the sensor worked exactly like I wanted as well. 
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/drfOmahoU_w?si=rUstZgkJjSv2iOx8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 
 
 
 
 ### Cutting the Flag
-The laser cutter used was the 
+The laser cutter used was the LA-4 Epilog Laser Cutter.
 
 #### Creating the Outline to Cut
 ##### Creating the DXF file
@@ -749,7 +749,7 @@ After everything ready to go, I set the file to the laser cutter and hit the sta
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/zYV0X4wtl3Q?si=2smQcDDoMP7aQ715" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 #### Testing
-To start, I first tested the thicker stick. I screwed it into the servo arm, uploaded the code that would swing the arm in full motion back and fourth to test an extreme situation, attached the servo to the arduino, and ran the code.  I wasn't expecting a good result but....
+Before I could seriously test the flag, there was one problem. As will be shown in a second, the power supply that I was going to originally turned out to be broke. So the following test is after I got the new power supply in part two. To start, I first tested the thicker stick. I screwed it into the servo arm, uploaded the code that would swing the arm in full motion back and fourth to test an extreme situation, attached the servo to the arduino, and ran the code.  I wasn't expecting a good result but....
 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/6W-l8zJQge0?si=amXyh12BXif4sreH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -757,13 +757,21 @@ To start, I first tested the thicker stick. I screwed it into the servo arm, upl
 
 It worked far better than I imagined. I knew the wood was light, but this was running without a hitch. At this point, I decided to just not make any more cuts or adjust the model. This work perfectly fine, and I didn't want to waste the last bit of wood left for the class. 
 
+#### One Last Touch
+There was just one piece missing left for the stick, well, its flag. To add a flag, I cut off a small square piece off a completely shredded shirt I was going to throw out. Then I glued it to the top of the stick. Now it is complete
+
+
+<img width="3000" height="4000" alt="20261123_223044" src="https://github.com/user-attachments/assets/e7778171-49bc-4797-8d44-b7044f18112a" />
 
 
 
 ### Testing the Circuit
-With everything setup, it was finally time to test the circuit. 
-#### Additional Components
-There are also some additional components I used to to put this all together.
-##### Screws
-To put the servo attachment together, I used M2 Wood screws. While maybe not the right correct use of it, it worked perfectly fine on the PLA filament. To make the servo stand adjustable, I used a M5 screw and nut. 
+It should be noted that I will show only the final assembly at the 
+#### One Problem
+With everything setup, it was finally time to test the circuit. Except, there was a bit of a problem. Originally, I was going to use both the MB V2 Power Supply (shown below) and its personal wall plug that were included in the Arduino kit to power the servo separately. This was to ensure that the servo would be powered up to the max. However, I could not get the circuit to work in time for the peer to peer presentation that was to signify the end of Part 1 of this project. As it turns out, it was because the power supply was broken (this will all be explained in part 2). So to actually finish this, I have to treat the new replacement power supply as the bridge that connects part 1 and part 2. In other words, some sections of part 1 had to be retrofitted with the new power supply to test this sections components and really the entire circuit.
 
+#### Post Assembly 
+
+
+#### Results
+In the end, the code worked excellently 
