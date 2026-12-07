@@ -150,7 +150,437 @@ Everything else was kept the same. I still the screw holes that are force to be 
 #### Printing
 <iframe width="560" height="315" src="https://www.youtube.com/embed/gs2-YzPL0cA?si=Wnd9Ym5Xt29npVyz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-#### Test
+#### Partially Testing
 
 
 
+
+### LED Code
+Now that everything on the physical side is finally setup, I just need to add the last bit of code, well, on my end at the least. As I did in part 1, the code has sources I used at the start and almost every line explain what the code does. In summary, the sensor shoots out an audio signal from the transmitter, this signal then bounces off an object back to the receiver. These two points in time are sent to the Arduino that then calculates using the speed of sound the distance the signal went. The Arduino then equates the distance found from 13ft to 3.55ft to it respective angle from 170 degrees to 0 degrees (in the real world more like 260 degrees to 90 degrees on a unit circle). This angle is then sent to the servo for it to rotate to. However, this happens continuously, so as the car moves forward or backward the entire code will keep the servo moving along with it until the sensor cannot find the car or the car gets too close. Now in addition, as the sensor finds the car within the range of 3.55ft to 3.2ft, the LED lights up and stays on. If the user gets closer than 3.2 ft, then the LED starts to blink, letting them know they are now way to close and need to back up.
+
+
+```cpp
+/*
+Arduino parking indicator
+
+
+How I was able to get the sensor to get distances for my use case
+Isaac100 HC-SR04: https://projecthub.arduino.cc/Isaac100/7cabe1ec-70a7-4bf8-a239-325b49b53cd4
+
+Spec Sheet I used for HC-SRO4
+https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
+
+Spec Sheet and Selling Website I used to inform how to use SG90 Servo to its extremes:
+https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
+https://www.thingbits.in/products/sg90-micro-gear-servo-motor
+
+From examples given with the Arduino IDE Program
+Servo Knob: https://github.com/arduino-libraries/Servo/blob/master/examples/Knob/Knob.ino
+Blink Without Delay : https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/
+pulseIn: https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/
+
+
+Further includes code that I learned from Mechatronics I, including documentation from examples the Professor gave
+
+I did use AI to just more easily know what the readings the sensor was getting to debug
+*/
+#include <Servo.h>  // Includes the library for controlling the servo.
+
+Servo myServo;  // Creates a servo object.
+
+int trigPin = 8;   // Sensor trig pin
+int echoPin = 7;   // Sensor echo pin
+int servoPin = 9;   // Servo pin
+int ledPin = 10;   // LED pin
+
+// below is in feet
+float safedis = 13.0;   // Max distance of sensor according to sensor spec sheet in feet
+float maxdis = 3.55;  // Max safe distance to park car without garage door hitting car (shortened further for safety)
+float mindis = 3.2;  // Minimum distance to park car, past this and LED blinks
+
+
+bool blinking = false; // stops or allows LED from blinking
+int ledState = LOW; // Variable for state of LED
+unsigned long previousMillis = 0; // Time when LED changed, thanks to Mech I
+unsigned long blinkInterval = 250; // Time in milliseconds between LED changes.
+
+void setup() {  
+  Serial.begin(115200);    // Starts the Serial Monitor at 115200 baud, recommended in class for more accurate readings
+
+  pinMode(trigPin, OUTPUT);  // Allows the Arduino to trigger the sensor.
+  pinMode(echoPin, INPUT);  // Allows the Arduino to read the echo.
+  pinMode(ledPin, OUTPUT);  // Allows the Arduino to control the LED.
+  digitalWrite(ledPin, LOW);  // Starts with the LED off.
+
+  myServo.attach(servoPin);  // Connects the servo object to pin 9.
+  myServo.write(170);  // Starts the flag at 170 degrees.
+}
+
+void loop() { 
+  // Send pulse to the sensor. Massive Help from user Isaac100
+  digitalWrite(trigPin, LOW);  // Makes sure the trigger starts LOW.
+  delayMicroseconds(2);   // Waits 2 microseconds.
+  digitalWrite(trigPin, HIGH); // Starts the trigger pulse.
+  delayMicroseconds(10);    // Keeps the trigger HIGH for 10 microseconds.
+  digitalWrite(trigPin, LOW);  // Ends the trigger pulse.
+
+  
+  unsigned long duration = pulseIn(echoPin, HIGH); // Measure the echo using the technique in Isaac100's HC-SR04 example.
+
+  if (duration != 0) {  // Only runs if an echo is found
+    // Distance formula take from Isaac100 example:
+    float distanceCm = duration * 0.0343 / 2; // Turns echo reading into distance in centimeters
+    float distance = distanceCm / 30.48; // I added this this make it easier with my measuring tools
+
+    // Heavy influence from the arduino IDE Servo Knob example that shows the idea of scaling an input:
+    float dispast = distance - maxdis;  // distance beyond the stop point
+    float disrange = safedis - maxdis;  // Range of movement
+    float ratio = dispast / disrange; // angle conversion ratio for servo
+    float angle = ratio * 170; // Based on ratio it equates certain distances to an angle
+
+    if (angle < 0) { // Stops the serco from trying to go past 0
+      angle = 0;       
+    }
+    if (angle > 170) {   // Stops the serco from trying to go past 170
+      angle = 170;  
+    }
+
+    myServo.write(angle); // Moves the servo to the angle
+
+  
+    if (distance < mindis) {  // When car goes past the minimum distance, makes sure LED is blinking
+      if (blinking == false) {  // SKips if LED is already blinking
+        blinking = true;
+        ledState = HIGH; 
+        digitalWrite(ledPin, ledState); // Turns the LED on
+        previousMillis = millis();   // Starts the blink timer
+      }
+    }
+    else if (distance <= maxdis) { // When the car is between the min and max distances
+      blinking = false; // makes sure the LED isnt blinking
+      ledState = HIGH;  // Makes sure LED is on
+      digitalWrite(ledPin, ledState);// Turns the LED on
+    }
+    else {  // When the car is behind the max distance
+      blinking = false; // makes sure the LED isnt blinking
+      ledState = LOW; // Makes sure LED is off
+      digitalWrite(ledPin, ledState); // Turns the LED off
+    }
+
+    // Needed help from ChatGPT in this section when I was trying to debug, I got it mostly working 
+    // but this allows me to more easily tell what is happening
+    Serial.print("Distance: ");    // Prints the distance label.
+    Serial.print(distance, 3);     // Prints the distance to three decimal places.
+    Serial.print(" ft | Echo: ");  // Prints units and the echo label.
+    Serial.print(duration);        // Prints the raw echo time.
+    Serial.println(" us");         // Prints microseconds and starts a new line.
+  }
+  else {                            // The sensor did not receive a complete echo.
+    Serial.println("NO ECHO");      // Reports the missing reading.
+  }
+  // With no echo, keep the previous servo position and LED mode.
+
+  // Adapted example codes with examples Professor gave in Mech I class
+  unsigned long currentMillis = millis();                // Get the current time in ms.
+  unsigned long timePassed = currentMillis - previousMillis; // Time since last LED change.
+
+  if (blinking == true) { // When the car is too close, this blinks the LED
+    // More help by merging professor example codes and IDE example code
+    if (timePassed >= blinkInterval) { // Check if 250 ms have passed
+      previousMillis = currentMillis; // To indicate when LED last changed
+      if (ledState == LOW) { // If the LED is off, it turns it on
+        ledState = HIGH;               
+      }
+      else {  // If the LED is off, it turns it on
+        ledState = LOW; 
+      }
+      digitalWrite(ledPin, ledState); // Sets the LED to turn on and off
+    }
+  }
+
+  // Spec sheet indicates to use higher than 60ms delay
+  delay(65);  // Waits 65 ms before starting another measurement, debugging showed 65 was better
+}
+```
+#### Testing the Code
+The following video uses the above code I made. While its main overall goal seems to work, there are clearly some issues. 
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/_A4nvFK2JMM?si=rb8y7x48H_tmhdom" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+##### Issue 1
+For one, the sensor only seems to briefly sense the car at about 8-10 ft away and only begins to consistently sense the car until about 6.5-6.8 ft away. However, the spec sheet for the sensor states that it should be able to reach 13ft away. So why does it only start to really work at about half its rated difference. This where the cracks start to show for the ultrasonic sensor.
+###### What is wrong with the ultrasonic sensor?
+The problem with the ultrasonic sensor is that it has a wide range of ways for the max distance it can measure to drop. Even just little variables like humidity and temperature can affect it. Looking at the spec sheet I linked in my code for the sensor I used, it recommends that the object being measured are at least 5.38 sq ft.... of a smooth surface. One look at most peoples cars show that that is a very rare thing to have. Code can help mitigate this a bit as will be shown, but it will not completely solve the issue. Also, keep in mind this is a very cheap and low quality version of a more professional sensor.
+
+##### Issue 2
+As seen when I parked within the range that the light is suppose to stay on, it seemed to turn off a little bit at the start and then suddenly get a little out of control. When using the serial monitor, I found that sometimes the distance being measured was rapidly changing at a range of about 3.5 inches. Looking at the specs again, it is expected for the distance measured to change randomly a bit, however, at only a small 3mm range. That is a 85mm increase. This is were the cracks for my understanding of how circuits work starts to show.
+###### What is wrong with me?
+The simple fact is that I am only a novice at most with circuits. I am certain that there is some sort of interference causing such a significant variation in measurements at only 3ft. However, I just do not know where to go from here to try and figure out why this is an issue. Additionally, I have absoutely no time left to even try to learn it if I even had a chance. Honestly, I am just glad it partially works at this point.
+
+##### Issue 3
+Notice that even after the car is within the consistent range, there seems to be really strange jittering as the car gets closer. While the sensor might explain some of the more extreme jolts, it may not actually be completely to blame for it. This is actually where the cracks for the SG-90 servo I used starts to show.
+###### What is wrong with the servo?
+One thing that I noticed is that it seemed to have far less jitters when the flag was being raised vs lowered. My gut feeling was that for the down turn, the gravity was the cause of this increase in jitter. Other than that, I simply could not figure out why. The explanation I did find took a long chatting and testing with ChatGPT. I want to repeat to make this explanation perfectly clear, this was heavily informed by the use of AI to test and figure what possible issues this the servo could be doing to exaggerate. As it turns out, other than code, there could be two hardware issues with the servo. For one, it could be the concept of gear backlash. Where the small gaps between the servos internal gears allowed for unwanted movements during small rotational adjustments. Another possibility is the fact that since the SG90 is a very cheap servo, its internal servo controller could be why some test it ran showed that it struggled with maintaining smooth movement at low rotational speeds, although it handled large, fast rotations like what was seen in the first testing video I made for the flag.
+
+### What Can Improve the Performance?
+#### Upgrading the Components
+The most obvious change to make is to simply upgrade the sensor and the servo. The servo is still a great choice for this use case, but the SG90 is really cheaply made servo for fun projects and not serious projects. The sensor itself would be best to just change to a different component. One such component is one I learned in mechatronics, called the LiDAR sensor. It essentially works and acts the same as a ultrasonic sensor, except it uses light. Understanding even the basic physics of light will instantly tell you that it will have no latency and have less problems bouncing off objects then sound. Additionally, [soundwaves disperse the furter it goes on (including the way back), but light will just stay in a straight line and come right back.](https://www.sense-the-world.com/tech-hub/11479.html) 
+
+#### Using AI to Make Better Code
+Before I go further, I did end up using AI to completely revamp the following code. At this point, I feel as though that I needed to somehow make this code more efficient or work better, else I would just not be satisfied with the 50+ hours I have put into this. Timing is essential for this project to work correctly, so reducing any delays can be beneficial to the product, even at a fraction of a second. As I stated, I honestly have very little experience with using an Arduino so I really can't increase the efficiency further or fix some of the issues I pointed out. After spending way too long on this code and the project overall, I decided that it would be fair for me to use AI to revamp it to see how far it can be taken. I decided to use ChatGPT, and I had a long discussed about what I wanted: mainly for the code to be more efficient, to make the flag jitter less while rotating, and to try to reduce the fluctuations with the sensor's readings. In return, well, it did a lot and I can only understand some of it. The most obvious difference is that it sorted and grouped the code based on the specific function a section of the code was to be used for. Doing so with titles and custom void functions. Next, I noticed that it skipped over certain parts of my code such as converting the echo responses into units of measurements Then additionally made the entire debug section optional with a variable at the start of the code to turn it on and off. Also, it included another Arduino package (like the servo package) that seemed to add more efficient functions, variable types and maybe even more raw ways for the Arduino to run its code. For example, it seems to use uint32_t and uint8_t as variable types to make storage and usage of the code more efficient. Lastly, after a deeper discussion on fixing the jitter and fluctuations, it later added a smoothing function for the servo and little techniques to make sure certain sensor readings are valid. These are all things I never would have come up with on my own, and it completely blew my mind once it was all said and done. In my opinion think it made everything run a bit more efficient with a slight decrease in delay, but I known certainly it did succeed in helping the flag to move smoother and let the sensor record a little better.
+
+##### Code ChatGPT Outputted
+```cpp
+#include <Arduino.h>  // Provides Arduino pin, timing, and serial functions.
+#include <Servo.h>    // Provides servo motor control.
+
+#define DEBUG 1       // 1 enables Serial Monitor; 0 removes debugging code.
+
+Servo myServo;        // Creates the servo control object.
+
+// -------------------- Pin assignments --------------------
+const uint8_t trigPin  = 8;  // Sends the ultrasonic trigger pulse.
+const uint8_t echoPin  = 7;  // Receives the ultrasonic echo pulse.
+const uint8_t servoPin = 9;  // Sends position commands to the SG90.
+const uint8_t ledPin   = 10; // Controls the stop/warning LED.
+
+// -------------------- Timing (microseconds) --------------------
+const unsigned long measurementIntervalUs = 65000UL; // 65 ms between triggers.
+const unsigned long servoIntervalUs = 20000UL;        // 20 ms between servo steps.
+const unsigned long echoTimeoutUs = 26000UL;          // Maximum echo wait: 26 ms.
+const unsigned long blinkIntervalUs = 250000UL;        // 250 ms ON/OFF: 2 Hz.
+
+// -------------------- Distance endpoints --------------------
+// Echo times assume a speed of sound of 343 m/s.
+const uint16_t minEchoUs   = 6309;  // About 3.55 ft: servo reaches 0 degrees.
+const uint16_t maxEchoUs   = 23104; // About 13 ft: servo reaches 170 degrees.
+const uint16_t blinkEchoUs = 5687;  // About 3.20 ft: blinking threshold.
+const uint16_t echoRangeUs = maxEchoUs - minEchoUs; // Span used for interpolation.
+
+// -------------------- Servo settings --------------------
+const uint8_t maxServoAngle = 170; // Maximum nominal servo angle.
+const uint8_t ledAngleLimit = 3;   // Bypass smoothing in the final 3 degrees.
+const int minPulseUs = 544;        // Existing nominal 0-degree pulse width.
+const int maxPulseUs = 2296;       // Existing nominal 170-degree pulse width.
+const int pulseRangeUs = maxPulseUs - minPulseUs; // Servo pulse-width span.
+const uint8_t smoothSteps = 3;     // Split upward movement into three commands.
+
+// -------------------- Timing state --------------------
+unsigned long lastMeasurementUs; // Time the last measurement began.
+unsigned long lastServoUs;       // Time of the last smoothing step.
+unsigned long triggerTimeUs;     // Time the trigger pulse ended.
+unsigned long echoStartUs;       // Time the echo pin first went HIGH.
+unsigned long lastBlinkUs;       // Time the LED last changed during blinking.
+
+// -------------------- Servo state --------------------
+int currentPulse = maxPulseUs; // Most recently commanded pulse, not measured position.
+int targetPulse = maxPulseUs;  // Desired pulse calculated from the sensor.
+uint8_t stepsRemaining = 0;    // Number of pending smoothing steps.
+
+// -------------------- LED state --------------------
+enum LedMode {                 // Defines the three possible LED modes.
+  LED_OFF,                     // Farther than 3.55 ft.
+  LED_SOLID,                   // Approximately 3.20 to 3.55 ft.
+  LED_BLINK                    // Closer than approximately 3.20 ft.
+};
+LedMode ledMode = LED_OFF;     // Starts with the LED off.
+bool ledState = false;        // Tracks the actual commanded LED output.
+
+// -------------------- Sensor state --------------------
+enum EchoState {               // Defines the stages of a measurement.
+  IDLE,                        // Waiting to start a new measurement.
+  WAITING_FOR_RISE,             // Waiting for the echo pin to go HIGH.
+  WAITING_FOR_FALL              // Waiting for the echo pin to return LOW.
+};
+EchoState echoState = IDLE;    // Starts with no measurement in progress.
+
+#if DEBUG                     // Include these variables only in debug mode.
+unsigned long reportDuration = 0; // Stores the raw echo duration for printing.
+bool reportPending = false;       // Indicates that a new report is ready.
+#endif                        // End of debug-only variables.
+
+// Explicit declaration ensures Arduino sees the custom enum type first.
+void setLedMode(LedMode newMode, unsigned long now);
+
+// -------------------- Servo output --------------------
+void setServoPulse(int pulse) { // Sends a new pulse width when needed.
+  if (pulse != currentPulse) {  // Avoids repeating an unchanged command.
+    myServo.writeMicroseconds(pulse); // Commands a finer-resolution position.
+    currentPulse = pulse;       // Remembers the most recent command.
+  }
+}
+
+// -------------------- LED mode --------------------
+void setLedMode(LedMode newMode, unsigned long now) {
+  if (newMode == ledMode) return; // Do not reset the timer if the mode is unchanged.
+  ledMode = newMode;             // Stores the newly selected mode.
+  lastBlinkUs = now;             // Resets the blinking timer on a mode change.
+  ledState = (ledMode != LED_OFF); // Starts solid or blinking mode with LED on.
+  digitalWrite(ledPin, ledState ? HIGH : LOW); // Applies the new LED output.
+}
+
+// -------------------- Process a valid echo --------------------
+void processEcho(unsigned long duration, unsigned long now) {
+#if DEBUG
+  reportDuration = duration; // Saves the original, unclamped measurement.
+  reportPending = true;      // Schedules a serial report after the measurement.
+#endif
+
+  // Select LED mode before clamping the distance for servo control.
+  if (duration < blinkEchoUs) {         // Below about 3.20 ft.
+    setLedMode(LED_BLINK, now);         // Warns the driver that the car is too close.
+  } else if (duration <= minEchoUs) {   // About 3.20 to 3.55 ft, inclusive.
+    setLedMode(LED_SOLID, now);         // Indicates the intended stopping zone.
+  } else {                             // Farther than about 3.55 ft.
+    setLedMode(LED_OFF, now);           // Leaves the LED off during approach.
+  }
+
+  // Clamp only the servo calculation to its operating range.
+  if (duration < minEchoUs) duration = minEchoUs; // Hold 0 degrees when closer.
+  if (duration > maxEchoUs) duration = maxEchoUs; // Hold 170 degrees when farther.
+  uint32_t offset = duration - minEchoUs; // Distance above minimum in echo units.
+
+  // Convert echo time to the nearest whole nominal degree for the smoothing rule.
+  uint8_t angle = (offset * maxServoAngle + echoRangeUs / 2) / echoRangeUs;
+  // Convert echo time directly to pulse width, retaining finer position resolution.
+  targetPulse = minPulseUs + (offset * pulseRangeUs + echoRangeUs / 2) / echoRangeUs;
+
+  if (angle <= ledAngleLimit) { // Reaching the final 3 nominal degrees.
+    stepsRemaining = 0;        // Cancels any unfinished smoothing steps.
+    setServoPulse(targetPulse); // Commands the stop-area position immediately.
+    return;                    // Skips ordinary movement smoothing.
+  }
+
+  if (targetPulse < currentPulse) {    // Decreasing angle raises the flag.
+    stepsRemaining = smoothSteps;     // Schedules three upward position updates.
+    lastServoUs = now - servoIntervalUs; // Makes the first step due immediately.
+  } else {                             // Lowering the flag, or holding position.
+    stepsRemaining = 0;                // Cancels pending smoothing.
+    setServoPulse(targetPulse);        // Commands the new position directly.
+  }
+}
+
+// -------------------- Non-blocking ultrasonic measurement --------------------
+void updateSensor(unsigned long now) {
+  if (echoState != IDLE && now - triggerTimeUs >= echoTimeoutUs) {
+    echoState = IDLE; // Abandons an incomplete measurement after 26 ms.
+#if DEBUG
+    reportDuration = 0;   // Zero marks a missing echo, not zero distance.
+    reportPending = true; // Requests a NO ECHO message.
+#endif
+    return; // Retains the last valid target and LED mode.
+  }
+
+  switch (echoState) { // Runs the appropriate stage without waiting in a loop.
+    case IDLE: // No measurement currently active.
+      if (now - lastMeasurementUs >= measurementIntervalUs &&
+          digitalRead(echoPin) == LOW) { // Time for a new trigger, echo line idle.
+        lastMeasurementUs = now;         // Records this measurement's start time.
+        digitalWrite(trigPin, LOW);      // Ensures the trigger starts LOW.
+        delayMicroseconds(2);            // Gives the trigger a clean LOW period.
+        digitalWrite(trigPin, HIGH);     // Begins the ultrasonic trigger pulse.
+        delayMicroseconds(10);           // Holds HIGH for the required 10 us.
+        digitalWrite(trigPin, LOW);      // Ends the trigger pulse.
+        triggerTimeUs = micros();       // Records when the echo wait began.
+        echoState = WAITING_FOR_RISE;    // Advances to the next measurement stage.
+      }
+      break; // Returns control to the other tasks.
+
+    case WAITING_FOR_RISE: // Looking for the start of the echo pulse.
+      if (digitalRead(echoPin) == HIGH) { // Detects the rising edge.
+        echoStartUs = micros();          // Records the pulse start time.
+        echoState = WAITING_FOR_FALL;    // Advances to the falling-edge stage.
+      }
+      break; // Returns control while waiting for the echo.
+
+    case WAITING_FOR_FALL: // Looking for the end of the echo pulse.
+      if (digitalRead(echoPin) == LOW) { // Detects the falling edge.
+        unsigned long duration = micros() - echoStartUs; // Calculates pulse width.
+        echoState = IDLE;               // Marks the measurement as complete.
+        if (duration > 0) processEcho(duration, micros()); // Uses a valid duration.
+      }
+      break; // Returns control to the other tasks.
+  }
+}
+
+// -------------------- Smooth upward motion --------------------
+void updateServo(unsigned long now) {
+  if (stepsRemaining == 0) return; // No smoothing movement is scheduled.
+  if (now - lastServoUs < servoIntervalUs) return; // Wait until the next 20 ms step.
+  lastServoUs = now; // Records the time of this step.
+  int difference = targetPulse - currentPulse; // Calculates the remaining movement.
+  int nextPulse = currentPulse + difference / stepsRemaining; // Takes one step.
+  stepsRemaining--; // Counts one completed step.
+  if (stepsRemaining == 0) nextPulse = targetPulse; // Reaches the exact target.
+  setServoPulse(nextPulse); // Commands the new intermediate position.
+}
+
+// -------------------- Non-blocking LED blinking --------------------
+void updateLed(unsigned long now) {
+  if (ledMode != LED_BLINK) return; // Solid and off modes require no blinking.
+  if (now - lastBlinkUs >= blinkIntervalUs) { // Checks if 250 ms have elapsed.
+    lastBlinkUs = now; // Restarts the timer for the next transition.
+    ledState = !ledState; // Toggles the LED between on and off.
+    digitalWrite(ledPin, ledState ? HIGH : LOW); // Applies the new LED output.
+  }
+}
+
+// -------------------- Debug-only serial monitoring --------------------
+#if DEBUG
+void updateSerial() {
+  if (!reportPending || echoState != IDLE ||
+      Serial.availableForWrite() < 48) return; // Print only when idle, with buffer room.
+  reportPending = false; // Marks the pending report as handled.
+
+  if (reportDuration == 0) { // Checks for a missing echo.
+    Serial.println(F("NO ECHO | Holding last indication")); // Prints the warning.
+    return; // Avoids showing a false zero-foot distance.
+  }
+
+  // Round the measured distance to thousandths of a foot, using integers.
+  unsigned long distance1000 = (reportDuration * 1715UL + 1524UL) / 3048UL;
+  Serial.print(F("Distance: "));    // Prints the distance label from flash memory.
+  Serial.print(distance1000 / 1000); // Prints the whole number of feet.
+  Serial.print('.');                // Prints the decimal point.
+  unsigned long fraction = distance1000 % 1000; // Extracts three decimal places.
+  if (fraction < 100) Serial.print('0'); // Pads a missing hundreds digit.
+  if (fraction < 10) Serial.print('0');  // Pads a missing tens digit.
+  Serial.print(fraction);           // Prints the fractional part of the distance.
+  Serial.print(F(" ft | Echo: "));   // Prints units and the echo label.
+  Serial.print(reportDuration);      // Prints the raw echo time for troubleshooting.
+  Serial.println(F(" us"));          // Prints microsecond units and a newline.
+}
+#endif // Excludes the entire serial function from non-debug builds.
+
+// -------------------- Setup: runs once --------------------
+void setup() {
+#if DEBUG
+  Serial.begin(115200); // Starts serial communication at the selected baud rate.
+  Serial.println(F("Parking Indicator Initialized")); // Prints a startup message.
+#endif
+  pinMode(trigPin, OUTPUT); // Configures the trigger pin to send signals.
+  pinMode(echoPin, INPUT);  // Configures the echo pin to receive signals.
+  pinMode(ledPin, OUTPUT);  // Configures the LED pin as an output.
+  digitalWrite(trigPin, LOW); // Starts with the trigger inactive.
+  digitalWrite(ledPin, LOW);  // Starts with the LED off.
+  myServo.attach(servoPin);   // Connects the servo object to D9.
+  myServo.writeMicroseconds(maxPulseUs); // Starts the flag at nominal 170 degrees.
+  lastMeasurementUs = micros() - measurementIntervalUs; // Makes first trigger due.
+  lastServoUs = micros(); // Initializes the servo update timer.
+}
+
+// -------------------- Main loop: repeats continuously --------------------
+void loop() {
+  updateSensor(micros()); // Checks for a new measurement or an echo edge.
+  updateServo(micros());  // Performs an upward smoothing step when due.
+  updateLed(micros());    // Updates blinking without interrupting measurements.
+#if DEBUG
+  updateSerial();         // Prints a pending measurement when safe to do so.
+#endif
+}
+```
+
+#### Video of Assisted Code
+<iframe width="560" height="315" src="https://www.youtube.com/embed/026mbVc0J4o?si=v-A4HZzSw6lWgjGD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+##### What Changed
+Clearly, the sensor begins to notice the car sooner, and it seems the range that it continuously senses the car is now around 8.5-9ft. For this video it seemed to be a bit jumpy (especially with the random spike while stationary), but it still was overall smoother. When running other tests directly one to one, the smoothness was far more apparent. The difference in overall delay is something that can be incredibly difficult to measure since I can not make the car move fast at a constant rate. Additionally, the randomly, varying distance issue seems to be a bit there. So while I feel it did help with the delay a bit, it wasn't significant.
