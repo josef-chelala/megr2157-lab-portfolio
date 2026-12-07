@@ -2,7 +2,9 @@
 
 ## Peer Feedback Reflections
 ### Jack Welch
+<img width="2283" height="2954" alt="image" src="https://github.com/user-attachments/assets/38ffafff-c96d-4e15-a03b-bbae005997b5" />
 
+<img width="2168" height="2806" alt="image" src="https://github.com/user-attachments/assets/4c70a46b-c8c0-4489-8446-d744e9c4cae3" />
 
 #### Complements
 Jack was kind enough to give some complements. He felt that my explanation was clear and to the point. Although he wondered why I chose the ultrasonic sensor. The reason is honestly because it was the only part of the Arduino kit that I felt could get the job done. Furthermore, he complemented me for using the shelves in my garage to my advantage
@@ -13,6 +15,10 @@ Honestly, the feedback did not provide sufficient guidance to make meaningful im
 
 
 ### Saniyah Wilson
+<img width="2057" height="2662" alt="image" src="https://github.com/user-attachments/assets/6963f1ba-d57b-4cf3-8f5c-dd76f2b8ce5a" />
+
+
+<img width="2087" height="2701" alt="image" src="https://github.com/user-attachments/assets/ded5e8e8-263b-49d8-82ad-1f53687da0a5" />
 
 #### Complements
 Saniyah was also nice enough to give me complements. She felt I couldn't have been clearer about my explanation of the problem. Additionally, she also felt that my tolerances looked swell. Lastly, Saniyah felt my most innovative/unique aspect of my design was that I used coding and a sensor to detect the car.
