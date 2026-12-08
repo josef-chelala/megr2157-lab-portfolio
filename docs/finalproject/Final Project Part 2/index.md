@@ -605,6 +605,7 @@ Clearly, the sensor begins to notice the car sooner, and it seems the range that
 
 
 ### Circuit Wiring  
+<img width="1923" height="1297" alt="image" src="https://github.com/user-attachments/assets/5c4988f7-7dad-4d8f-b9e4-990a3a9183ba" />
 
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/m_Esbq5WVRQ?si=V0Lek0Xf1OlycNNY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
