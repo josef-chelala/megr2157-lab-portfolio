@@ -609,6 +609,6 @@ Clearly, the sensor begins to notice the car sooner, and it seems the range that
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/m_Esbq5WVRQ?si=V0Lek0Xf1OlycNNY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 ## Presentation Slide
-
+![Inserted Picture](gif/Project_Presentation.webp)
 ## Final Video
 <iframe width="560" height="315" src="https://www.youtube.com/embed/wDkMoqs4YlQ?si=vOJsO1PZNVGl-irG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
