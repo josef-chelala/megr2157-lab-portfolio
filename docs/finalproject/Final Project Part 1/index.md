@@ -774,4 +774,6 @@ With everything setup, it was finally time to test the circuit. Except, there wa
 
 
 #### Results
-In the end, the code worked excellently 
+In the end, the code worked excellently. There were some issues with flag starting later than I desired as well as some jitter, but the rest worked out great. Now for Part 2.
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/36qSXxo-n5k?si=nIi9DZkzqZeFhJsW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
