@@ -593,3 +593,19 @@ Clearly, the sensor begins to notice the car sooner, and it seems the range that
 
 
 
+## Assembly
+### Sensor Stand
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VBQueB4dQzw?si=NlX6yokhmEwS5asM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+### Servo Attachment
+
+
+### LED Attachment
+<iframe width="560" height="315" src="https://www.youtube.com/embed/qbVbfUp1bfA?si=wLiWAp0KEsdW6GUZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+### Circuit Wiring  
+
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/m_Esbq5WVRQ?si=V0Lek0Xf1OlycNNY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+## Presentation Slide
+
+## Final Video
